@@ -11,19 +11,17 @@
 </head>
 
 <body>
-
     <!-- =================================================================
          SUMÁRIO DO PROJETO (ÍNDICE DE NAVEGAÇÃO)
          =================================================================
          1. HEADER (Cabeçalho e Menu)
          2. HERO (Banner Principal)
-         3. COMO FUNCIONA (Cards de Reciclagem e Alerta)
+         3. O QUE RECICLAR (Cards de Reciclagem e Alerta)
          4. PONTO DE COLETA (Busca, Filtros e Mapa)
          5. SOBRE NÓS (Equipe)
          6. CONTATO (Informações e Formulário)
          7. FOOTER (Rodapé)
          ================================================================= -->
-         
 
     <!-- ================= 1. CABEÇALHO (HEADER) ================= -->
 
@@ -40,7 +38,7 @@
             <ul>
                 <!-- Os links com "#" levam para o ID correspondente na página -->
                 <li><a href="#inicio">Início</a></li>
-                <li><a href="#como-funciona">Como funciona</a></li>
+                <li><a href="#o-que-reciclar">O que reciclar</a></li>
                 <li><a href="#ponto-coleta">Ponto de coleta</a></li>
                 <li><a href="#sobre-nos">Sobre nós</a></li>
             </ul>
@@ -62,10 +60,10 @@
             <button class="btn-ajuda">?</button>
         </section>
 
-        <!-- ================= 3. COMO FUNCIONA / O QUE RECICLAR ================= -->
-        <section class="como-funciona" id="como-funciona">
-            <span class="tag-secao">COMO FUNCIONA</span>
-            <h2>O que reciclar?</h2>
+        <!-- ================= 3. O QUE RECICLAR ================= -->
+        <section class="o-que-reciclar" id="o-que-reciclar">
+            <span class="tag-secao">O QUE RECICLAR</span>
+            <h2>O que você pode reciclar?</h2>
 
             <!-- Grade de Cards -->
             <div class="cards-grid">
@@ -127,8 +125,14 @@
             <h2>Encontre o ponto de coleta mais perto de você</h2>
 
             <div class="barra-busca">
-                <!-- Pode manter o input como texto ou select -->
-                <input type="text" placeholder="Selecione seu bairro">
+                <select id="select-bairro">
+                    <option value="">Selecione seu bairro</option>
+                    <option value="laranjal">Laranjal</option>
+                    <option value="centro">Centro</option>
+                    <option value="santo-antonio">Santo Antônio</option>
+                    <option value="clelia-bernardes">Clélia Bernardes</option>
+                    <option value="silvestre">Silvestre</option>
+                </select>
 
                 <!-- A bolinha verde é criada por esta tag <button> -->
                 <button type="button">
@@ -140,22 +144,23 @@
 
             <!-- Filtros de Material -->
             <div class="filtros">
+
+
                 <span>Filtrar por material</span>
-                <button class="filtro ">Plástico</button>
-                <button class="filtro">Papel</button>
-                <button class="filtro">Papelão</button>
-                <button class="filtro">Vidro</button>
-                <button class="filtro">Metal</button>
+                <button class="filtro" data-material="plastico">Plástico</button>
+                <button class="filtro" data-material="papel">Papel</button>
+                <button class="filtro" data-material="papelao">Papelão</button>
+                <button class="filtro" data-material="vidro">Vidro</button>
+                <button class="filtro" data-material="metal">Metal</button>
             </div>
+            <p id="aviso-coleta" style="display:none;">Esse bairro não tem ponto que receba esse material.</p>
 
             <!-- Container do Mapa e Informações -->
 
-            <div class="mapa-container" style=" display: none; ">
-
+            <div class="mapa-container">
                 <!-- Coluna da Esquerda: Informações -->
 
-                <div class="info-ponto" style="display: none;">
-
+                <div class="info-ponto">
                     <!-- Card 1 -->
 
                     <div class="card-info">
@@ -186,8 +191,6 @@
                 <!-- Coluna da Direita: Mapa -->
 
                 <div class="mapa">
-
-
                     <iframe
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3748.940066214975!2d-42.8812313!3d-20.7533038!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDQ1JzExLjkiUyA0Mic1Mic1Mi42Ilc!5e0!3m2!1spt-BR!2sbr!4v1620000000000!5m2!1spt-BR!2sbr"
                         width="100%" height="100%" style="border: 0" allowfullscreen="" loading="lazy"></iframe>
@@ -202,7 +205,7 @@
                 <span class="tag-secao">SOBRE NÓS</span>
                 <h2>O time por trás do<br />Rota Verde</h2>
                 <p>
-                    Somos um grupo de estudantes da Univícosa que transformou uma
+                    Somos um grupo de estudantes da Univiçosa que transformou uma
                     pesquisa em um projeto de extensão: ajudar os moradores a reciclar
                     do jeito certo.
                 </p>
@@ -216,7 +219,7 @@
         <!-- ================= 6. CONTATO E FORMULÁRIO ================= -->
 
         <section class="contato" id="contato">
-            <!-- Lado Esquerdo: Informações -->
+            <!-- Lado Esquerdo -->
             <div class="info-contato">
                 <span class="tag-secao">CONTATO</span>
                 <h2>Vamos conversar?</h2>
@@ -226,23 +229,45 @@
                 </p>
 
                 <ul class="lista-contatos">
-                    <li><span>📷</span> Instagram: @proj.rotaverde</li>
-                    <li><span>✉️</span> proj.rotaverde@gmail.com</li>
-                    <li><span>📍</span> Laranjal, Viçosa - MG</li>
+                    <li>
+                        <span class="icone-contato"><img src="assets/imagens/icons/icone-Instagram.svg"
+                                alt="Instagram" /></span>
+                        <div>
+                            <small>Instagram</small>
+                            <strong>@proj.rotaverde</strong>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="icone-contato"><img src="assets/imagens/icons/icone-e-mail.svg"
+                                alt="E-mail" /></span>
+                        <div>
+                            <small>E-mail</small>
+                            <strong>proj.rotaverde@gmail.com</strong>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="icone-contato"><img src="assets/imagens/icons/icone-maps.svg"
+                                alt="Localização" /></span>
+                        <div>
+                            <small>Onde atuamos</small>
+                            <strong>Laranjal, Viçosa - MG</strong>
+                        </div>
+                    </li>
                 </ul>
             </div>
 
-            <!-- Lado Direito: Formulário -->
+            <!-- Lado Direito -->
             <div class="formulario">
                 <form action="#" method="POST">
-                    <div class="input-group">
-                        <label for="nome">Nome</label>
-                        <input type="text" id="nome" name="nome" placeholder="Seu Nome" required />
-                    </div>
-
-                    <div class="input-group">
-                        <label for="email">E-mail</label>
-                        <input type="email" id="email" name="email" placeholder="voce@gmail.com" required />
+                    <div class="linha-campos">
+                        <div class="input-group">
+                            <label for="nome">Nome</label>
+                            <input type="text" id="nome" name="nome" placeholder="Seu Nome" required />
+                        </div>
+                        <div class="input-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" placeholder="voce@gmail.com" required />
+                        </div>
                     </div>
 
                     <div class="input-group">
@@ -250,10 +275,8 @@
                         <div class="radios">
                             <input type="radio" id="sugestao" name="assunto" value="sugestao" checked />
                             <label for="sugestao">Sugestão</label>
-
                             <input type="radio" id="duvida" name="assunto" value="duvida" />
                             <label for="duvida">Dúvida</label>
-
                             <input type="radio" id="cadastrar" name="assunto" value="cadastrar" />
                             <label for="cadastrar">Cadastrar coletor</label>
                         </div>
@@ -271,52 +294,47 @@
         </section>
     </main>
 
-
     <!-- ================= 7. RODAPÉ (FOOTER) ================= -->
 
     <footer class="footer">
         <div class="footer-conteudo">
-            <!-- Coluna 1 -->
+            <!-- Coluna 1: marca -->
             <div class="footer-col">
-                <img src="logo-rota-verde-branco.png" alt="Rota Verde" />
-                <p>Pequenas escolhas, grandes impactos.</p>
-                <p>@proj.rotaverde</p>
+                <img class="footer-logo" src="assets/imagens/icons/logo-branco.svg" alt="Ícone Rota Verde" />
+                <p class="footer-nome">Rota<br />Verde</p>
+                <p class="footer-lema">Pequenas escolhas, grandes impactos</p>
+                <p class="footer-social">@proj.rotaverde</p>
             </div>
 
-            <!-- Coluna 2 -->
+            <!-- Coluna 2: links -->
             <div class="footer-col">
                 <h4>LINKS ÚTEIS</h4>
                 <ul>
                     <li><a href="#inicio">Início</a></li>
-                    <li><a href="#como-funciona">Como Funciona</a></li>
-                    <li><a href="#ponto-coleta">Ponto de Coleta</a></li>
+                    <li><a href="#o-que-reciclar">O que reciclar</a></li>
+                    <li><a href="#ponto-coleta">Ponto de coleta</a></li>
                     <li><a href="#sobre-nos">Sobre nós</a></li>
                     <li><a href="#contato">Contato</a></li>
                 </ul>
             </div>
 
-            <!-- Coluna 3 -->
-
+            <!-- Coluna 3: realização -->
             <div class="footer-col">
                 <h4>REALIZAÇÃO</h4>
-                <img src="logo-univicosa.png" alt="Univiçosa" />
-                <p>Engenharia de Computação<br />Sustentabilidade Aplicada</p>
+                <img class="footer-logo-univicosa" src="assets/imagens/icons/logo-Univicosa.svg" alt="Univiçosa" />
+                <p>Engenharia de Computação</p>
+                <p>Sustentabilidade Aplicada</p>
             </div>
         </div>
 
-        <!-- Linha Final de Direitos -->
-
+        <!-- Linha final -->
         <div class="footer-bottom">
             <p>&copy; 2026 Rota Verde. Todos os direitos reservados.</p>
-            <p>Projeto de Extensão - Univícosa</p>
+            <p>Projeto de Extensão - Univiçosa</p>
         </div>
     </footer>
-</body>
 
-<!-- Scripts -->
-<script src="js/script.js"></script>
+    <script src="js/script.js"></script>
 </body>
-
-</html>
 
 </html>
