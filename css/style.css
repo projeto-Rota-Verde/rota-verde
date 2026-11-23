@@ -2,694 +2,1489 @@
    1. VARIÁVEIS E RESET
    ================================================================= */
 
+/* Importa a fonte Montserrat do Google Fonts (pesos 200 a 800).
+   O peso 200 (extra-light) é usado nos placeholders do formulário. */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&display=swap");
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
-
+/* :root guarda as "variáveis" do site. Mudou a cor aqui, muda no site todo. */
 :root {
-    --verde-escuro: #1e4b32;
-    --verde-principal: #4a8b52;
-    --verde-claro: #a0cf82;
-    --off-white: #f2f7f2;
-    --texto-escuro: #333333;
-    --texto-claro: #ffffff;
-    --texto-cinza: #666666;
-    /* Corrigido: 6 dígitos */
+  --verde-escuro: #1e4b32;
+  /* verde bem escuro: títulos, alertas, rodapé de seções */
+  --verde-principal: #4a8b52;
+  /* verde médio: botões e destaques */
+  --verde-claro: #a0cf82;
+  /* verde claro: bordas e ícones dos cards */
+  --verde-fundo-suave: #cddcc0;
+  /* verde suave: hover dos filtros (essa variável não existia, por isso o hover falhava) */
+  --off-white: #f2f7f2;
+  /* branco levemente esverdeado: fundo dos cards */
+  --texto-escuro: #333333;
+  /* cor padrão dos textos */
+  --texto-claro: #ffffff;
+  /* branco: texto sobre fundo escuro */
+  --texto-cinza: #666666;
+  /* cinza: textos secundários */
 
-    --fonte-principal: 'Montserrat', sans-serif;
-    /* Adicionado o fallback sans-serif */
+  --fonte-principal:
+    "Montserrat", sans-serif;
+  /* fonte do site (sans-serif é a reserva se a Montserrat não carregar) */
 }
 
+/* Faz o clique nos links do menu rolar suavemente até a seção */
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
+  /* rolagem suave em vez de pular */
 }
 
+/* Reset: tira as margens e paddings padrão do navegador de TODOS os elementos */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  /* zera margem externa */
+  padding: 0;
+  /* zera espaço interno */
+  box-sizing: border-box;
+  /* padding e borda entram na largura (facilita calcular tamanhos) */
 }
 
+/* Estilo base da página inteira */
 body {
-    font-family: var(--fonte-principal);
-    color: var(--texto-escuro);
-    background-color: var(--texto-claro);
-    line-height: 1.6;
+  font-family: var(--fonte-principal);
+  /* usa a Montserrat em tudo */
+  color: var(--texto-escuro);
+  /* cor padrão do texto */
+  background-color: var(--texto-claro);
+  /* fundo branco */
+  line-height: 1.6;
+  /* espaço entre linhas (1.6x o tamanho da fonte) */
 }
 
-/* Container para limitar a largura do site e centralizar */
-
+/* Container opcional para limitar a largura e centralizar (hoje as seções usam padding) */
 .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+  max-width: 1200px;
+  /* largura máxima do conteúdo */
+  margin: 0 auto;
+  /* auto nas laterais = centraliza */
+  padding: 0 20px;
+  /* respiro nas laterais */
 }
 
+/* Links sem sublinhado e com a cor do texto em volta */
 a {
-    text-decoration: none;
-    color: inherit;
+  text-decoration: none;
+  /* tira o sublinhado padrão */
+  color: inherit;
+  /* herda a cor do elemento pai */
 }
 
+/* Listas sem bolinhas */
 ul {
-    list-style: none;
+  list-style: none;
+  /* tira as bolinhas das listas */
 }
 
 /* =================================================================
    2. HEADER (Cabeçalho)
    ================================================================= */
 
+/* Barra do topo com logo, menu e botão */
 .header {
-    display: flex;
-    align-items: center;
-    padding: 5px 2%;
-    background-color: var(--texto-claro);
+  display: flex;
+  /* coloca logo, menu e botão lado a lado */
+  align-items: center;
+  /* alinha tudo no meio da altura */
+  padding: 5px 2%;
+  /* 5px em cima/embaixo, 2% nas laterais */
+  background-color: var(--texto-claro);
+  /* fundo branco */
 }
 
+/* Tamanho do ícone do logo */
 .header .logo img {
-    margin-right: auto;
-    width: 50px;
-
+  margin-right: auto;
+  /* empurra o resto para a direita */
+  width: 50px;
+  /* largura do ícone */
 }
 
+/* Grupo logo (ícone + texto) */
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-right: auto;
+  display: flex;
+  /* ícone e texto lado a lado */
+  align-items: center;
+  /* alinha no meio */
+  gap: 10px;
+  /* espaço entre ícone e texto */
+  margin-right: auto;
+  /* empurra o menu para a direita */
 }
 
+/* Texto "rota verde" em duas linhas */
 .logo-texto {
-    display: flex;
-    flex-direction: column;
-    line-height: 0.85;
-    font-weight: 800;
-    font-size: 1.6rem;
-    letter-spacing: -0.5px;
+  display: flex;
+  /* organiza as duas palavras */
+  flex-direction: column;
+  /* uma embaixo da outra */
+  line-height: 0.85;
+  /* linhas bem coladas */
+  font-weight: 800;
+  /* negrito forte */
+  font-size: 1.6rem;
+  /* tamanho do texto do logo */
+  letter-spacing: -0.5px;
+  /* letras levemente mais juntas */
 }
 
-/* Cor da palavra "rota" (o primeiro span) */
+/* Palavra "rota" (primeiro span) */
 .logo-texto span:nth-child(1) {
-    color: var(--verde-escuro);
-    /* Usa o verde escuro */
+  color: var(--verde-escuro);
+  /* verde escuro */
 }
 
-/* Cor da palavra "verde" (o segundo span) */
+/* Palavra "verde" (segundo span) */
 .logo-texto span:nth-child(2) {
-    color: var(--verde-principal);
-    /* Usa o verde mais claro */
+  color: var(--verde-principal);
+  /* verde médio */
 }
 
+/* Área do menu */
 .navbar {
-    margin-left: auto;
-    margin-right: 40px;
+  margin-left: auto;
+  /* empurra o menu para a direita */
+  margin-right: 40px;
+  /* espaço antes do botão Contato */
 }
 
+/* Lista de links do menu */
 .navbar ul {
-    display: flex;
-    align-items: center;
-    gap: 40px;
+  display: flex;
+  /* links lado a lado */
+  align-items: center;
+  /* alinha no meio */
+  gap: 40px;
+  /* espaço entre os links */
 }
 
+/* Cada link do menu */
 .navbar a {
-    color: var(--texto-cinza);
-    font-weight: 400;
-    font-size: 18px;
-    line-height: normal;
-    transition: color 0.3s;
+  color: var(--texto-cinza);
+  /* cinza */
+  font-weight: 400;
+  /* peso normal */
+  font-size: 18px;
+  /* tamanho da letra */
+  line-height: normal;
+  /* altura de linha padrão */
+  transition: color 0.3s;
+  /* troca de cor suave */
 }
 
+/* Link do menu ao passar o mouse */
 .navbar a:hover {
-    color: var(--verde-principal);
+  color: var(--verde-principal);
+  /* fica verde */
 }
 
+/* Botão "Contato" do cabeçalho */
 .btn-contato {
-    background-color: var(--verde-principal);
-    color: var(--texto-claro);
-    padding: 10px 24px;
-    border-radius: 30px;
-    font-weight: 400;
-    font-size: 18px;
-    line-height: normal;
-    transition: background 0.3s;
+  background-color: var(--verde-principal);
+  /* fundo verde */
+  color: var(--texto-claro);
+  /* texto branco */
+  padding: 10px 24px;
+  /* espaço interno */
+  border-radius: 30px;
+  /* cantos arredondados (pílula) */
+  font-weight: 400;
+  /* peso normal */
+  font-size: 18px;
+  /* tamanho da letra */
+  line-height: normal;
+  /* altura de linha padrão */
+  transition: background 0.3s;
+  /* troca de cor suave */
 }
 
+/* Botão Contato ao passar o mouse */
 .btn-contato:hover {
-    background-color: var(--verde-escuro);
+  background-color: var(--verde-escuro);
+  /* escurece */
 }
 
 /* =================================================================
    3. HERO (Banner Principal)
    ================================================================= */
 
+/* Faixa grande do topo, com a foto de fundo */
 .hero {
-    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("/assets/imagens/img/fundo.png") center/cover no-repeat;
-    padding: 120px 5%;
-    color: var(--texto-claro);
-    position: relative;
-    min-height: 85vh;
-    display: flex;
-    align-items: center;
+  /* Camada escura por cima da foto (40% preto) + a foto de fundo.
+       O ../ sobe uma pasta (do css/ para a raiz do projeto). */
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("../assets/imagens/img/fundo.png") center/cover no-repeat;
+  padding: 120px 5%;
+  /* espaço interno: 120px em cima/embaixo, 5% nas laterais */
+  color: var(--texto-claro);
+  /* texto branco */
+  position: relative;
+  /* permite posicionar o botão "?" dentro do hero */
+  min-height: 85vh;
+  /* altura mínima: 85% da altura da tela */
+  display: flex;
+  /* alinha o conteúdo */
+  align-items: center;
+  /* centraliza na vertical */
 }
 
+/* Caixa do texto do hero */
 .hero-content {
-    max-width: 800px;
+  max-width: 800px;
+  /* limita a largura do texto */
 }
 
+/* Título grande */
 .hero h1 {
-    font-size: 4.5rem;
-    line-height: 1.1;
-    margin-bottom: 20px;
-    font-weight: 700;
+  font-size: 4.5rem;
+  /* tamanho do título */
+  line-height: 1.1;
+  /* linhas mais juntas */
+  margin-bottom: 20px;
+  /* espaço embaixo */
+  font-weight: 700;
+  /* negrito */
 }
 
+/* Frase embaixo do título */
 .hero p {
-    font-size: 22px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    margin-bottom: 60px;
-
+  font-size: 22px;
+  /* tamanho da letra */
+  font-style: normal;
+  /* sem itálico */
+  font-weight: 400;
+  /* peso normal */
+  line-height: normal;
+  /* altura de linha padrão */
+  margin-bottom: 60px;
+  /* espaço antes do botão */
 }
 
+/* Botão "Encontrar ponto de coleta" */
 .btn-primario {
-    display: inline-block;
-    background-color: var(--verde-principal);
-    color: var(--texto-claro);
-    padding: 15px 30px;
-    border-radius: 30px;
-    font-weight: 600;
-    font-size: 1.1rem;
-    transition: background 0.3s;
+  display: inline-block;
+  /* permite padding e margem no link */
+  background-color: var(--verde-principal);
+  /* fundo verde */
+  color: var(--texto-claro);
+  /* texto branco */
+  padding: 15px 30px;
+  /* espaço interno */
+  border-radius: 30px;
+  /* cantos arredondados */
+  font-weight: 600;
+  /* semi-negrito */
+  font-size: 1.1rem;
+  /* tamanho da letra */
+  transition: background 0.3s;
+  /* troca de cor suave */
 }
 
+/* Botão ao passar o mouse */
 .btn-primario:hover {
-    background-color: var(--verde-escuro);
+  background-color: var(--verde-escuro);
+  /* escurece */
 }
 
+/* Botão redondo "?" no canto do hero */
 .btn-ajuda {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: var(--verde-principal);
-    color: var(--texto-claro);
-    border: none;
-    font-size: 1.2rem;
-    font-weight: bold;
-    cursor: pointer;
+  position: absolute;
+  /* posiciona em relação ao hero */
+  bottom: 20px;
+  /* 20px da borda de baixo */
+  right: 20px;
+  /* 20px da borda da direita */
+  width: 40px;
+  /* largura */
+  height: 40px;
+  /* altura (igual à largura = círculo) */
+  border-radius: 50%;
+  /* 50% = círculo perfeito */
+  background-color: var(--verde-principal);
+  /* fundo verde */
+  color: var(--texto-claro);
+  /* "?" branco */
+  border: none;
+  /* sem borda */
+  font-size: 1.2rem;
+  /* tamanho do "?" */
+  font-weight: bold;
+  /* negrito */
+  cursor: pointer;
+  /* mãozinha ao passar o mouse */
 }
 
 /* =================================================================
-   4. COMO FUNCIONA (Cards e Alerta)
+   4. O QUE RECICLAR (Cards e Alerta)
    ================================================================= */
 
-.como-funciona {
-    padding: 60px 5% 0;
-    background-color: var(--texto-claro);
+/* A seção inteira */
+.o-que-reciclar {
+  padding: 60px 5% 0;
+  /* 60px em cima, 5% nas laterais, 0 embaixo */
+  background-color: var(--texto-claro);
+  /* fundo branco */
 }
 
-/* A etiqueta pequena "COMO FUNCIONA" */
+/* Etiqueta pequena acima dos títulos (O QUE RECICLAR, PONTO DE COLETA...) */
 .tag-secao {
-    display: inline-block;
-    font-size: 1rem;
-    font-weight: 400;
-    color: #1E1E1E;
-    text-transform: uppercase;
-    border-bottom: 2px solid var(--verde-escuro);
-    padding: 0 12px 2px 0;
-    margin-bottom: 14px;
+  display: inline-block;
+  /* permite borda só no tamanho do texto */
+  font-size: 1rem;
+  /* tamanho da letra */
+  font-weight: 400;
+  /* peso normal */
+  color: #1e1e1e;
+  /* quase preto */
+  text-transform: uppercase;
+  /* deixa tudo em maiúsculas */
+  border-bottom: 2px solid var(--verde-escuro);
+  /* linha verde embaixo */
+  padding: 0 12px 2px 0;
+  /* espaço: direita 12px, embaixo 2px */
+  margin-bottom: 14px;
+  /* espaço antes do título */
 }
 
-.como-funciona h2 {
-    font-size: 2.4rem;
-    font-weight: 700;
-    margin-bottom: 30px;
-    color: #1F2D24;
+/* Título da seção */
+.o-que-reciclar h2 {
+  font-size: 2.4rem;
+  /* tamanho grande */
+  font-weight: 700;
+  /* negrito */
+  margin-bottom: 30px;
+  /* espaço antes dos cards */
+  color: #1f2d24;
+  /* verde quase preto */
 }
 
-/* Grid dos 4 cards */
+/* Grade dos 4 cards */
 .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 36px;
-    margin-bottom: 48px;
+  display: grid;
+  /* usa grade */
+  grid-template-columns: repeat(4, 1fr);
+  /* 4 colunas do mesmo tamanho */
+  gap: 36px;
+  /* espaço entre os cards */
+  margin-bottom: 48px;
+  /* espaço antes do alerta */
 }
 
+/* Cada card (Papel, Plástico, Metal, Vidro) */
 .card {
-    background-color: var(--off-white);
-    padding: 16px; 
-    border-radius: 30px;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    min-height: 280px;
+  background-color: var(--off-white);
+  /* fundo off-white */
+  padding: 16px;
+  /* espaço interno */
+  border-radius: 30px;
+  /* cantos bem arredondados */
+  text-align: left;
+  /* texto alinhado à esquerda */
+  display: flex;
+  /* organiza o conteúdo */
+  flex-direction: column;
+  /* um item embaixo do outro */
+  min-height: 280px;
+  /* altura mínima, deixa os 4 iguais */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /* faz a subida e a sombra acontecerem suavemente em 0,3 segundo */
+}
+/* Card ao passar o mouse: sobe um pouquinho e ganha sombra */
+.card:hover {
+  transform: translateY(-8px);
+  /* sobe 8px (o valor negativo é para cima) */
+  box-shadow: 0 12px 24px rgba(30, 75, 50, 0.15);
+  /* sombra verde bem suave embaixo do card */
 }
 
+/* Círculo verde do ícone */
 .card-icone {
-    background-color: var(--verde-claro);
-    width: 88px;
-    height: 88px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 20px;
-    flex-shrink: 0;
+  background-color: var(--verde-claro);
+  /* fundo verde claro */
+  width: 88px;
+  /* largura */
+  height: 88px;
+  /* altura (igual = círculo) */
+  border-radius: 50%;
+  /* círculo perfeito */
+  display: flex;
+  /* para centralizar o ícone */
+  justify-content: center;
+  /* centraliza na horizontal */
+  align-items: center;
+  /* centraliza na vertical */
+  margin-bottom: 20px;
+  /* espaço embaixo */
+  flex-shrink: 0;
+  /* impede o círculo de amassar */
 }
 
+/* Título do card (Papel, Plástico...) */
 .card h3 {
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin-bottom: 30px;  /* espaço entre título e texto */
-    color: #1a1a1a;
+  font-size: 1.4rem;
+  /* tamanho */
+  font-weight: 700;
+  /* negrito */
+  margin-bottom: 30px;
+  /* espaço entre título e texto */
+  color: #1a1a1a;
+  /* quase preto */
 }
 
+/* Texto do card */
 .card p {
-    font-size: 1rem;
-    color: #1a1a1a;
-    line-height: 1.35;
+  font-size: 1rem;
+  /* tamanho */
+  color: #1a1a1a;
+  /* quase preto */
+  line-height: 1.35;
+  /* espaço entre linhas */
 }
 
-/* Caixa de Alerta */
+/* Caixa verde de alerta (lixo eletrônico) */
 .alerta-eletronico {
-    background-color: var(--verde-escuro);
-    color: #fff;
-    padding: 20px 24px;
-    border-radius: 35px;
-    /* era 15px */
-    display: flex;
-    align-items: flex-start;
-    /* ícone no topo, ao lado do título */
-    gap: 20px;
+  background-color: var(--verde-escuro);
+  /* fundo verde escuro */
+  color: #fff;
+  /* texto branco */
+  padding: 20px 24px;
+  /* espaço interno */
+  border-radius: 35px;
+  /* cantos arredondados */
+  display: flex;
+  /* ícone e texto lado a lado */
+  align-items: flex-start;
+  /* ícone fica no topo, ao lado do título */
+  gap: 20px;
+  /* espaço entre ícone e texto */
 }
 
+/* Círculo amarelo do ícone de alerta */
 .icone-alerta-wrapper {
-    width: 88px;
-    height: 88px;
-    background-color: #FFEA00;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-shrink: 0;
+  width: 88px;
+  /* largura */
+  height: 88px;
+  /* altura */
+  background-color: #ffea00;
+  /* amarelo */
+  border-radius: 50%;
+  /* círculo */
+  display: flex;
+  /* para centralizar o ícone */
+  justify-content: center;
+  /* centraliza na horizontal */
+  align-items: center;
+  /* centraliza na vertical */
+  flex-shrink: 0;
+  /* impede de amassar */
 }
 
+/* Título do alerta */
 .alerta-eletronico h3 {
-    font-size: 1.9rem;
-    /* era 1.2rem */
-    font-weight: 600;
-    margin-bottom: 6px;
+  font-size: 1.9rem;
+  /* tamanho grande */
+  font-weight: 600;
+  /* semi-negrito */
+  margin-bottom: 6px;
+  /* espaço embaixo */
 }
 
+/* Texto do alerta */
 .alerta-eletronico p {
-    font-size: 1.35rem;
-    /* era 0.95rem */
-    line-height: 1.3;
-    opacity: 1;
-    /* era 0.9 */
+  font-size: 1.35rem;
+  /* tamanho */
+  line-height: 1.3;
+  /* espaço entre linhas */
+  opacity: 1;
+  /* 100% visível (sem transparência) */
 }
 
 /* =================================================================
    5. PONTO DE COLETA
    ================================================================= */
+
+/* A seção inteira */
 .ponto-coleta {
-   padding: 60px 5% 0;
-    background-color: var(--texto-claro);
+  padding: 60px 5% 0;
+  /* 60px em cima, 5% nas laterais, 0 embaixo */
+  background-color: var(--texto-claro);
+  /* fundo branco */
 }
 
+/* Título da seção */
 .ponto-coleta h2 {
-    font-size: 2rem;
-    margin-bottom: 30px;
-    color: var(--verde-escuro);
+  font-size: 2rem;
+  /* tamanho */
+  margin-bottom: 30px;
+  /* espaço embaixo */
+  color: var(--verde-escuro);
+  /* verde escuro */
 }
 
+/* Barra de busca do bairro */
 .barra-busca {
-    display: flex;
-    align-items: center;
-    background-color: var(--off-white);
-    border-radius: 30px;
-    padding: 5px 20px;
-    margin-bottom: 20px;
-    border: 1px solid var(--verde-claro);
+  display: flex;
+  /* campo e botão lado a lado */
+  align-items: center;
+  /* alinha no meio */
+  background-color: var(--off-white);
+  /* fundo off-white */
+  border-radius: 30px;
+  /* pílula */
+  padding: 5px 20px;
+  /* espaço interno */
+  margin-bottom: 20px;
+  /* espaço embaixo */
+  border: 1px solid var(--verde-claro);
+  /* borda verde clara */
 }
 
+/* Campo de digitar o bairro */
 .barra-busca input {
-    flex: 1;
-    border: none;
-    background: transparent;
-    padding: 15px 10px;
-    font-size: 1rem;
-    outline: none;
-    color: var(--texto-escuro);
+  flex: 1;
+  /* ocupa todo o espaço livre */
+  border: none;
+  /* sem borda */
+  background: transparent;
+  /* fundo transparente (usa o da barra) */
+  padding: 15px 10px;
+  /* espaço interno */
+  font-size: 1rem;
+  /* tamanho da letra */
+  outline: none;
+  /* tira o contorno azul ao clicar */
+  color: var(--texto-escuro);
+  /* cor do texto digitado */
 }
 
+/* Select de bairro (visual igual ao input antigo) */
+.barra-busca select {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 15px 10px;
+  font-size: 1rem;
+  outline: none;
+  color: var(--texto-escuro);
+  font-family: var(--fonte-principal);
+  cursor: pointer;
+  appearance: none;
+  /* setinha nativa escondida — o botão verde faz esse papel */
+}
+
+/* Bolinha verde com a setinha */
 .barra-busca button {
-    background-color: var(--verde-claro); /* Fundo verde */
-    border: none;
-    width: 48px;          /* Largura da bolinha */
-    height: 48px;         /* Altura da bolinha */
-    border-radius: 50%;   /* Faz o círculo */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    transition: 0.3s;
-    padding: 0;
+  background-color: var(--verde-claro);
+  /* fundo verde claro */
+  border: none;
+  /* sem borda */
+  width: 48px;
+  /* largura da bolinha */
+  height: 48px;
+  /* altura da bolinha */
+  border-radius: 50%;
+  /* círculo */
+  display: flex;
+  /* para centralizar a seta */
+  justify-content: center;
+  /* centraliza na horizontal */
+  align-items: center;
+  /* centraliza na vertical */
+  cursor: pointer;
+  /* mãozinha */
+  transition: 0.3s;
+  /* animação suave */
+  padding: 0;
+  /* sem espaço interno extra */
 }
 
+/* Bolinha ao passar o mouse */
 .barra-busca button:hover {
-    background-color: var(--verde-principal);
+  background-color: var(--verde-principal);
+  /* escurece */
 }
 
+/* Caixa dos filtros de material */
 .filtros {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 40px;
-    padding: 20px 20px 24px;
-    border: 0.5px solid var(--verde-claro);
-    border-radius: 30px;
+  display: flex;
+  /* organiza os botões */
+  flex-wrap: wrap;
+  /* se faltar espaço, quebra a linha */
+  align-items: center;
+  /* alinha no meio */
+  gap: 12px;
+  /* espaço entre os botões */
+  margin-bottom: 40px;
+  /* espaço embaixo */
+  padding: 20px 20px 24px;
+  /* espaço interno */
+  border: 0.5px solid var(--verde-claro);
+  /* borda fininha verde */
+  border-radius: 30px;
+  /* cantos arredondados */
 }
 
+/* Texto "Filtrar por material" */
 .filtros span {
-    font-size: 0.9rem;
-    color: var(--texto-cinza);
-    margin-right: 10px;
+  width: 100%;
+  /* ocupa a linha toda, então os botões ficam abaixo */
+  margin-bottom: 8px;
+  /* espaço entre o texto e os botões */
+  font-size: 1rem;
+  /* tamanho da letra */
+  color: var(--texto-escuro);
+  /* cor do texto */
 }
 
+/* Cada botão de filtro (Plástico, Papel...) */
 .filtro {
-    background-color: #dfe9d3;
-    border: none;
-    padding: 8px 20px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-family: var(--fonte-principal);
-    font-size: 0.95rem;
-    color: #1a1a1a;
-    transition: 0.3s;
+  background-color: #dfe9d3;
+  /* fundo verde bem claro */
+  border: none;
+  /* sem borda */
+  padding: 8px 20px;
+  /* espaço interno */
+  border-radius: 20px;
+  /* pílula */
+  cursor: pointer;
+  /* mãozinha */
+  font-family: var(--fonte-principal);
+  /* botão não herda a fonte sozinho, então forçamos */
+  font-size: 0.95rem;
+  /* tamanho da letra */
+  color: #1a1a1a;
+  /* quase preto */
+  transition: 0.3s;
+  /* animação suave */
 }
 
+/* Filtro selecionado */
 .filtro.ativo {
-    background-color: var(--verde-principal);
-    color: #fff;
+  background-color: var(--verde-principal);
+  /* fundo verde */
+  color: #fff;
+  /* texto branco */
 }
 
-.filtros span {
-    width: 100%; /* Força o texto a ficar sozinho na linha de cima */
-    margin-bottom: 8px; /* Espaço entre o texto e os botões */
-    font-size: 1rem;
-    color: var(--texto-escuro);
+/* Filtro ao passar o mouse (só se não estiver selecionado) */
+.filtro:hover:not(.ativo) {
+  background-color: var(--verde-fundo-suave);
+  /* verde suave (agora a variável existe) */
+}
+  /* Aviso "esse bairro não tem ponto que receba esse material" */
+#aviso-coleta {
+  margin-bottom: 40px;              /* espaço antes do mapa */
+  padding: 14px 20px;               /* espaço interno */
+  background-color: #fff8d6;        /* fundo amarelo bem claro */
+  border: 1px solid #e6d36b;        /* borda amarela */
+  border-radius: 15px;              /* cantos arredondados */
+  font-size: 1rem;                  /* tamanho da letra */
+  color: #5c4a00;                   /* marrom escuro, fácil de ler no amarelo */
 }
 
 
-.filtro:hover:not(.ativo) {  /* Efeito apenas quando passa o mouse */
-    background-color: var(--verde-fundo-suave); 
-}
-
-    
-
-
-/* Layout do mapa */
+/* Área do mapa: card de informações + mapa */
 .mapa-container {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 20px;
-    height: 400px;
+  display: none;
+  grid-template-columns: 1fr 2fr;
+  /* coluna esquerda = 1 parte, mapa = 2 partes */
+  gap: 20px;
+  /* espaço entre elas */
+  height: 400px;
+  /* altura fixa */
 }
 
+/* Coluna da esquerda com os cards de informação */
 .info-ponto {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+  display: flex;
+  /* organiza os cards */
+  flex-direction: column;
+  /* um embaixo do outro */
+  gap: 15px;
+  /* espaço entre eles */
 }
 
+/* Card de informação (responsável / contato) */
 .card-info {
-    background-color: var(--texto-claro);
-    border: 1px solid var(--verde-claro);
-    border-radius: 15px;
-    padding: 20px;
+  background-color: var(--texto-claro);
+  /* fundo branco */
+  border: 1px solid var(--verde-claro);
+  /* borda verde clara */
+  border-radius: 15px;
+  /* cantos arredondados */
+  padding: 20px;
+  /* espaço interno */
 }
 
+/* Título pequeno do card de informação */
 .card-info h4 {
-    font-size: 0.9rem;
-    color: var(--texto-cinza);
-    font-weight: 400;
-    margin-bottom: 5px;
+  font-size: 0.9rem;
+  /* tamanho pequeno */
+  color: var(--texto-cinza);
+  /* cinza */
+  font-weight: 400;
+  /* peso normal */
+  margin-bottom: 5px;
+  /* espaço embaixo */
 }
 
+/* Texto do card de informação */
 .card-info p {
-    font-size: 1rem;
-    color: var(--texto-escuro);
+  font-size: 1rem;
+  /* tamanho */
+  color: var(--texto-escuro);
+  /* cor do texto */
 }
 
+/* Caixa do mapa */
 .mapa {
-    border-radius: 15px;
-    overflow: hidden;
-    border: 1px solid var(--verde-claro);
+  border-radius: 15px;
+  /* cantos arredondados */
+  overflow: hidden;
+  /* corta o mapa nos cantos arredondados */
+  border: 1px solid var(--verde-claro);
+  /* borda verde clara */
 }
 
 /* =================================================================
    6. SOBRE NÓS
    ================================================================= */
 
+/* A seção inteira */
 .sobre-nos {
-   padding: 60px 5%;
-    display: flex;
-    align-items: center;
-    gap: 50px;
-    background-color: var(--texto-claro);
+  padding: 60px 5%;
+  /* 60px em cima/embaixo, 5% nas laterais */
+  display: flex;
+  /* texto e imagem lado a lado */
+  align-items: center;
+  /* alinha no meio */
+  gap: 50px;
+  /* espaço entre texto e imagem */
+  background-color: var(--texto-claro);
+  /* fundo branco */
 }
 
+/* Lado do texto */
 .texto-sobre {
-    flex: 1;
+  flex: 1;
+  /* ocupa metade do espaço */
 }
 
+/* Título */
 .texto-sobre h2 {
-    font-size: 2rem;
-    color: var(--verde-escuro);
-    margin-bottom: 20px;
+  font-size: 2rem;
+  /* tamanho */
+  color: var(--verde-escuro);
+  /* verde escuro */
+  margin-bottom: 20px;
+  /* espaço embaixo */
 }
 
+/* Parágrafos */
 .texto-sobre p {
-    color: var(--texto-cinza);
-    margin-bottom: 15px;
+  color: var(--texto-cinza);
+  /* cinza */
+  margin-bottom: 15px;
+  /* espaço embaixo */
 }
 
+/* Linha "Orientação: ..." */
 .orientador {
-    font-size: 0.85rem;
-    font-style: italic;
+  font-size: 0.85rem;
+  /* pequena */
+  font-style: italic;
+  /* itálico */
 }
 
+/* Lado da imagem */
 .imagem-sobre {
-    flex: 1;
+  flex: 1;
+  /* ocupa metade do espaço */
 }
 
+/* A foto da equipe */
 .imagem-sobre img {
-    width: 100%;
-    border-radius: 15px;
-    /* Simula aquele efeito de borda cortada da imagem */
-    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+  width: 100%;
+  /* ocupa toda a largura do lado dela */
+  border-radius: 15px;
+  /* cantos arredondados */
+  clip-path: polygon(10% 0,
+      100% 0,
+      100% 100%,
+      0 100%);
+  /* corta o canto superior esquerdo na diagonal */
 }
 
 /* =================================================================
    7. CONTATO E FORMULÁRIO
    ================================================================= */
+
+/* -----------------------------------------------------------------
+   A SEÇÃO INTEIRA (fundo verde que envolve tudo)
+   ----------------------------------------------------------------- */
 .contato {
-    padding: 80px 5%;
-    background-color: var(--verde-escuro);
-    color: var(--texto-claro);
-    display: flex;
-    gap: 50px;
+  position: relative;
+  /* permite posicionar as folhas decorativas dentro da seção */
+  overflow: hidden;
+  /* esconde a parte da folha que passar da seção */
+  padding: 64px 5%;
+  /* 64px em cima/embaixo, 5% nas laterais (igual ao Figma) */
+  background-color: #1e4f32;
+  /* verde escuro exato do Figma */
+  color: #fff;
+  /* texto branco por padrão */
+  display: flex;
+  /* texto (esquerda) e formulário (direita) lado a lado */
+  align-items: center;
+  /* alinha os dois lados no meio da altura */
+  gap: 60px;
+  /* espaço entre o lado esquerdo e o formulário */
 }
 
-.info-contato {
-    flex: 1;
+/* -----------------------------------------------------------------
+   FOLHAS DECORATIVAS (ficam no fundo, atrás do conteúdo)
+   ----------------------------------------------------------------- */
+.contato::before,
+.contato::after {
+  content: "";
+  /* obrigatório para o ::before e o ::after aparecerem */
+  position: absolute;
+  /* solta do fluxo e posiciona em relação à seção */
+  background-image: url("../assets/imagens/icons/icone-leque-folhas\ 1.svg");
+  /* imagem exportada do Figma */
+  background-size: cover;
+  /* a imagem preenche toda a área */
+  background-repeat: no-repeat;
+  /* não repete a imagem */
+  pointer-events: none;
+  /* a folha não bloqueia cliques nos elementos de cima */
 }
 
-.info-contato h2 {
-    font-size: 2.2rem;
-    margin-bottom: 20px;
+/* Folha de baixo, no canto esquerdo */
+.contato::before {
+  width: 533px;
+  /* largura (medida do Figma) */
+  height: 504px;
+  /* altura (medida do Figma) */
+  left: 0;
+  /* encostada na esquerda */
+  bottom: 0;
+  /* encostada embaixo */
+  opacity: 0.4;
+  /* 40% visível, mais transparente */
 }
 
-.info-contato p {
-    margin-bottom: 30px;
-    opacity: 0.9;
+/* Folha de cima, no canto direito */
+.contato::after {
+  width: 480px;
+  /* largura (medida do Figma) */
+  height: 540px;
+  /* altura (medida do Figma) */
+  right: 0;
+  /* encostada na direita */
+  top: 0;
+  /* encostada em cima */
 }
 
-.lista-contatos li {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 15px;
-    font-size: 0.95rem;
-}
-
-.lista-contatos span {
-    background-color: rgba(255, 255, 255, 0.1);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 1.2rem;
-}
-
-/* Formulário */
+/* Faz o conteúdo ficar NA FRENTE das folhas */
+.info-contato,
 .formulario {
-    flex: 1;
-    background-color: var(--texto-claro);
-    padding: 40px;
-    border-radius: 20px;
-    color: var(--texto-escuro);
+  position: relative;
+  /* necessário para o z-index funcionar */
+  z-index: 1;
+  /* 1 = acima das folhas */
 }
 
+/* =================================================================
+   LADO ESQUERDO (título, texto e contatos)
+   ================================================================= */
+
+/* Coluna do texto */
+.info-contato {
+  flex: 1;
+  /* ocupa metade do espaço disponível */
+}
+
+/* Etiqueta "CONTATO": branca, com linha verde-clara embaixo */
+.info-contato .tag-secao {
+  color: #fff;
+  /* texto branco (o fundo aqui é escuro) */
+  min-width: 165px;
+  /* a linha embaixo tem 165px, como no Figma */
+  border-bottom: 2px solid #a0bf6f;
+  /* linha verde-clara */
+}
+
+/* Título "Vamos conversar?" */
+.info-contato h2 {
+  font-size: 3rem;
+  /* 48px, igual ao Figma */
+  font-weight: 700;
+  /* negrito */
+  margin-bottom: 20px;
+  /* espaço embaixo */
+}
+
+/* Parágrafo "Dúvida, sugestão..." */
+.info-contato p {
+  font-size: 1.25rem;
+  /* 20px, igual ao Figma */
+  max-width: 524px;
+  /* limita a largura do texto */
+  margin-bottom: 40px;
+  /* espaço antes da lista de contatos */
+}
+
+/* Cada contato (Instagram, e-mail, local): círculo de um lado, texto do outro */
+.lista-contatos li {
+  display: flex;
+  /* círculo e texto lado a lado */
+  align-items: center;
+  /* alinha no meio */
+  gap: 14px;
+  /* espaço entre o círculo e o texto */
+  margin-bottom: 25px;
+  /* espaço entre um contato e outro */
+}
+
+/* O círculo verde que fica atrás do ícone */
+.lista-contatos .icone-contato {
+  background-color: var(--verde-principal);
+  /* fundo verde médio */
+  width: 66px;
+  /* largura (medida do Figma) */
+  height: 66px;
+  /* altura (igual = círculo) */
+  border-radius: 50%;
+  /* círculo perfeito */
+  display: flex;
+  /* para centralizar o ícone */
+  justify-content: center;
+  /* centraliza na horizontal */
+  align-items: center;
+  /* centraliza na vertical */
+  flex-shrink: 0;
+  /* impede o círculo de amassar */
+}
+
+/* O ícone dentro do círculo */
+.lista-contatos .icone-contato img {
+  width: 30px;
+  /* largura do ícone */
+  height: 30px;
+  /* altura do ícone */
+}
+
+/* Texto pequeno de cima (Instagram, E-mail, Onde atuamos) */
+.lista-contatos small {
+  display: block;
+  /* ocupa uma linha só dele (fica em cima) */
+  font-size: 1rem;
+  /* 16px */
+  color: #a0bf6f;
+  /* verde-claro do Figma */
+}
+
+/* Texto de baixo (o valor: @proj.rotaverde, e-mail, endereço) */
+.lista-contatos strong {
+  display: block;
+  /* ocupa a linha de baixo */
+  font-size: 1rem;
+  /* 16px */
+  font-weight: 600;
+  /* semi-negrito */
+  color: #fff;
+  /* branco */
+}
+
+/* =================================================================
+   LADO DIREITO (cartão branco do formulário)
+   ================================================================= */
+
+/* O cartão branco arredondado */
+.formulario {
+  flex: 1;
+  /* ocupa metade do espaço */
+  max-width: none;
+  /* cresce com a tela */
+  background-color: #fff;
+  /* fundo branco */
+  padding: 24px;
+  /* espaço interno */
+  border-radius: 30px;
+  /* cantos bem arredondados */
+  color: #1e1e1e;
+  /* texto quase preto (o fundo aqui é branco) */
+}
+
+/* Faz Nome e E-mail ficarem lado a lado */
+.linha-campos {
+  display: grid;
+  /* usa grade */
+  grid-template-columns: 1fr 1fr;
+  /* duas colunas iguais */
+  gap: 24px;
+  /* espaço entre elas */
+}
+
+/* Cada bloco "rótulo + campo" */
 .input-group {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
+  /* espaço entre os blocos */
 }
 
-.input-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-    font-size: 0.9rem;
+/* Rótulos grandes: Nome, E-mail, Assunto, Mensagem
+   (o ">" pega só o label direto, sem afetar as pílulas) */
+.input-group>label {
+  display: block;
+  /* o rótulo fica numa linha só dele */
+  margin-bottom: 10px;
+  /* espaço entre rótulo e campo */
+  font-size: 1.5rem;
+  /* 24px, igual ao Figma */
+  font-weight: 500;
+  /* medium */
 }
 
+/* Campos de digitar (nome, e-mail e mensagem) */
 .input-group input[type="text"],
 .input-group input[type="email"],
 .input-group textarea {
-    width: 100%;
-    padding: 12px 15px;
-    border: 1px solid var(--verde-claro);
-    border-radius: 10px;
-    background-color: var(--off-white);
-    font-family: var(--fonte-principal);
-    outline: none;
+  width: 100%;
+  /* ocupa toda a largura disponível */
+  padding: 12px 16px;
+  /* espaço interno */
+  border: 1px solid #d9d9d9;
+  /* borda cinza fininha, como no Figma */
+  background-color: #e9eada;
+  /* fundo bege-esverdeado do Figma */
+  font-family: var(--fonte-principal);
+  /* campos não herdam a fonte sozinhos, então forçamos */
+  font-size: 1.25rem;
+  /* 20px, igual ao Figma */
+  font-weight: 200;
+  /* extra-light, igual ao Figma */
+  outline: none;
+  /* tira o contorno azul ao clicar */
 }
 
+/* Altura e curva dos campos de uma linha (Nome e E-mail) */
+.input-group input[type="text"],
+.input-group input[type="email"] {
+  height: 53px;
+  /* altura do Figma */
+  border-radius: 15px;
+  /* cantos arredondados do Figma */
+}
+
+/* Caixa de mensagem */
 .input-group textarea {
-    resize: vertical;
+  min-height: 195px;
+  /* altura mínima do Figma */
+  border-radius: 30px;
+  /* cantos bem arredondados do Figma */
+  resize: vertical;
+  /* o usuário só pode esticar para baixo */
 }
 
+/* =================================================================
+   ASSUNTO EM "PÍLULAS"
+   ================================================================= */
+
+/* Container dos três botões */
 .radios {
-    display: flex;
-    gap: 20px;
+  display: flex;
+  /* botões lado a lado */
+  flex-wrap: wrap;
+  /* se faltar espaço, quebra a linha */
+  gap: 12px;
+  /* espaço entre as pílulas */
 }
 
-.radios label {
-    font-weight: 400;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    cursor: pointer;
+/* Esconde a bolinha padrão do radio (o label vira o botão) */
+.radios input[type="radio"] {
+  display: none;
+  /* some com a bolinha */
 }
 
+/* O label vira a pílula clicável */
+.input-group .radios label {
+  margin: 0;
+  /* tira a margem herdada dos outros rótulos */
+  padding: 0 20px;
+  /* espaço interno nas laterais */
+  height: 40px;
+  /* altura do Figma */
+  display: flex;
+  /* para centralizar o texto na vertical */
+  align-items: center;
+  /* centraliza o texto */
+  background: #fff;
+  /* fundo branco (não selecionada) */
+  border: 0.5px solid #1e4f32;
+  /* borda fininha verde */
+  border-radius: 30px;
+  /* formato de pílula */
+  font-size: 1rem;
+  /* 16px */
+  font-weight: 400;
+  /* peso normal */
+  cursor: pointer;
+  /* mãozinha */
+  transition: 0.3s;
+  /* animação suave na troca de cor */
+}
+
+/* Pílula selecionada: o "+" significa "o label logo depois do radio marcado" */
+.radios input[type="radio"]:checked+label {
+  background-color: #1e4f32;
+  /* fundo verde escuro */
+  color: #fff;
+  /* texto branco */
+  font-weight: 600;
+  /* semi-negrito */
+}
+
+/* =================================================================
+   BOTÃO ENVIAR
+   ================================================================= */
+
+/* O botão "Enviar Mensagem" */
 .btn-enviar {
-    width: 100%;
-    background-color: var(--verde-escuro);
-    color: var(--texto-claro);
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
+  display: block;
+  /* vira bloco para poder usar margin auto */
+  margin-left: auto;
+  /* empurra o botão para a direita */
+  width: 310px;
+  /* largura do Figma */
+  height: 64px;
+  /* altura do Figma */
+  background-color: #1e4f32;
+  /* fundo verde escuro */
+  color: #fff;
+  /* texto branco */
+  border: none;
+  /* sem borda */
+  border-radius: 30px;
+  /* pílula */
+  font-family: var(--fonte-principal);
+  /* botão não herda a fonte sozinho, então forçamos */
+  font-size: 1.5rem;
+  /* 24px, igual ao Figma */
+  font-weight: 500;
+  /* medium */
+  cursor: pointer;
+  /* mãozinha */
+  transition: 0.3s;
+  /* animação suave */
 }
 
+/* Botão ao passar o mouse */
 .btn-enviar:hover {
-    background-color: #143622;
+  background-color: #143622;
+  /* escurece um pouco */
 }
 
 /* =================================================================
    8. FOOTER (Rodapé)
    ================================================================= */
+
+/* O rodapé inteiro */
 .footer {
-    background-color: #1a1a1a;
-    /* Cor bem escura */
-    color: var(--texto-claro);
-    padding: 60px 5% 20px;
+  background-color: #323d35;
+  /* cinza-esverdeado escuro (aproximado do Figma) */
+  color: #e8f0e3;
+  /* texto branco-esverdeado */
+  padding: 64px 5% 31px;
+  /* 64px em cima, 5% nas laterais, 31px embaixo (medidas do Figma) */
 }
 
+/* Linha com as 3 colunas */
 .footer-conteudo {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 30px;
-    margin-bottom: 40px;
+  display: grid;
+  /* usa grade */
+  grid-template-columns: 1.2fr 1fr 1fr;
+  /* coluna da marca um pouco maior que as outras */
+  gap: 40px;
+  /* espaço entre as colunas */
+  padding-bottom: 80px;
+  /* espaço entre as colunas e a linha divisória */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  /* linha fina divisória */
 }
 
-.footer-col {
-    flex: 1;
-    min-width: 200px;
+/* ---------- COLUNA 1: MARCA ---------- */
+
+/* Ícone da folha branca */
+.footer-logo {
+  display: block;
+  /* para a margem funcionar */
+  width: 51px;
+  /* largura (medida do Figma) */
+  height: auto;
+  /* altura proporcional */
+  margin-bottom: 4px;
+  /* espaço antes do nome */
 }
 
-.footer-col img {
-    height: 40px;
-    margin-bottom: 15px;
+/* Nome "Rota Verde" em duas linhas */
+.footer-nome {
+  font-size: 1.5rem;
+  /* 24px */
+  font-weight: 800;
+  /* extra-bold */
+  line-height: 1.2;
+  /* espaço entre as duas linhas */
+  color: #fff;
+  /* branco */
+  margin-bottom: 10px;
+  /* espaço antes do lema */
 }
 
-.footer-col p {
-    font-size: 0.9rem;
-    color: #aaaaaa;
-    margin-bottom: 10px;
+/* Frase "Pequenas escolhas, grandes impactos" */
+.footer-lema {
+  font-size: 0.94rem;
+  /* 15px */
+  color: #a2bf6e;
+  /* verde-claro */
+  margin-bottom: 21px;
+  /* espaço antes do @ */
 }
 
+/* O @ do Instagram */
+.footer-social {
+  font-size: 1rem;
+  /* 16px */
+  font-weight: 600;
+  /* semi-negrito */
+  color: #fff;
+  /* branco */
+}
+
+/* ---------- COLUNAS 2 e 3: TÍTULOS ---------- */
+
+/* Títulos pequenos (LINKS ÚTEIS e REALIZAÇÃO) */
 .footer-col h4 {
-    font-size: 1rem;
-    margin-bottom: 20px;
-    color: var(--verde-claro);
+  font-size: 0.875rem;
+  /* 14px */
+  font-weight: 600;
+  /* semi-negrito */
+  letter-spacing: 1.12px;
+  /* letras mais espaçadas, como no Figma */
+  color: #a2bf6e;
+  /* verde-claro */
+  margin-bottom: 20px;
+  /* espaço antes do conteúdo */
 }
 
+/* ---------- COLUNA 2: LINKS ---------- */
+
+/* Cada item da lista */
 .footer-col ul li {
-    margin-bottom: 10px;
+  margin-bottom: 12px;
+  /* espaço entre os links */
 }
 
+/* Cada link */
 .footer-col ul a {
-    color: #aaaaaa;
-    font-size: 0.9rem;
-    transition: 0.3s;
+  font-size: 1.125rem;
+  /* 18px */
+  color: #e8f0e3;
+  /* branco-esverdeado */
+  transition: 0.3s;
+  /* troca de cor suave */
 }
 
+/* Link ao passar o mouse */
 .footer-col ul a:hover {
-    color: var(--verde-claro);
+  color: #a2bf6e;
+  /* fica verde-claro */
 }
 
+/* ---------- COLUNA 3: REALIZAÇÃO ---------- */
+
+/* Logo da Univiçosa (a imagem já vem com o fundo branco arredondado) */
+.footer-logo-univicosa {
+  display: block;
+  /* para a margem funcionar */
+  width: 150px;
+  /* largura (medida do Figma) */
+  height: auto;
+  /* altura proporcional, sem distorcer */
+  margin-bottom: 20px;
+  /* espaço antes do texto */
+
+
+
+}
+
+/* Textos "Engenharia de Computação" e "Sustentabilidade Aplicada" */
+.footer-col:last-child p {
+  font-size: 1.125rem;
+  /* 18px */
+  color: #e8f0e3;
+  /* branco-esverdeado */
+  margin-bottom: 10px;
+  /* espaço entre as duas linhas */
+}
+
+/* ---------- LINHA FINAL ---------- */
+
+/* Direitos autorais (esquerda) e crédito (direita) */
 .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    border-top: 1px solid #333;
-    padding-top: 20px;
-    font-size: 0.8rem;
-    color: #777;
+  display: flex;
+  /* os dois textos lado a lado */
+  justify-content: space-between;
+  /* um na esquerda, outro na direita */
+  padding-top: 26px;
+  /* espaço depois da linha divisória */
+  font-size: 1rem;
+  /* 16px */
+  color: #cfdcbf;
+  /* verde bem claro */
 }
 
 /* =================================================================
    9. RESPONSIVIDADE (Para celular)
    ================================================================= */
+
+/* Tudo aqui dentro só vale em telas de até 768px de largura */
 @media (max-width: 768px) {
-    .header {
-        flex-direction: column;
-        gap: 15px;
+
+  /* Cabeçalho vira coluna */
+  .header {
+    flex-direction: column;
+    /* logo, menu e botão um embaixo do outro */
+    gap: 15px;
+    /* espaço entre eles */
+  }
+
+  /* Título do hero menor */
+  .hero h1 {
+    font-size: 2.5rem;
+    /* menor para caber na tela */
+  }
+
+  /* Empilha as seções que estavam lado a lado */
+  .mapa-container,
+  .sobre-nos,
+  .contato {
+    grid-template-columns: 1fr;
+    /* uma coluna só (para as seções em grade) */
+    flex-direction: column;
+    /* uma embaixo da outra (para as seções em flex) */
+  }
+
+  /* Alerta empilhado */
+  .alerta-eletronico {
+    flex-direction: column;
+    /* ícone em cima, texto embaixo */
+    text-align: center;
+    /* texto centralizado */
+  }
+
+  /* Nome e E-mail um embaixo do outro */
+  .linha-campos {
+    grid-template-columns: 1fr;
+    /* uma coluna só */
+  }
+
+  /* Cartão do formulário ocupa a largura toda */
+  .formulario {
+    max-width: 100%;
+    /* sem limite de largura */
+  }
+
+  /* Botão Enviar ocupa a largura toda */
+  .btn-enviar {
+    width: 100%;
+    /* largura total */
+  }
+
+  /* Rodapé em uma coluna só no celular */
+  .footer-conteudo {
+    grid-template-columns: 1fr;
+    /* uma coluna */
+  }
+
+  /* Direitos autorais um embaixo do outro */
+  .footer-bottom {
+    flex-direction: column;
+    /* empilha os dois textos */
+    gap: 8px;
+    /* espaço entre eles */
+  
+  }
+
+    .mapa-container {
+    height: auto;           /* altura livre no celular */
+  }
+  .mapa {
+    height: 300px;          /* o mapa precisa de uma altura própria */
+  }
+}
+
+
+
+/* =================================================================
+   10. ANIMAÇÕES
+   ================================================================= */
+
+/* Animação de ENTRADA: Sobe e aparece */
+@keyframes subirFluido {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animação de SAÍDA: Desce e desaparece (se recolhe) */
+@keyframes descerFluido {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+}
+
+/* Classes que aplicam as animações */
+.mapa-container.animar-entrada {
+    animation: subirFluido 0.5s ease-out forwards;
+}
+    
+
+
+.mapa-container.animar-saida {
+    animation: descerFluido 0.4s ease-in forwards;
+    pointer-events: none; /* Impede de clicar no mapa enquanto ele some */
+}
+
+/* Para quem desativa animações no sistema: o mapa aparece e some sem movimento, e o card não sobe */
+@media (prefers-reduced-motion: reduce) {
+    .mapa-container.animar-entrada,
+    .mapa-container.animar-saida {
+        animation-duration: 0.01s;      /* praticamente instantâneo */
     }
 
-    .hero h1 {
-        font-size: 2.5rem;
+    .card {
+        transition: none;               /* sem transição */
     }
 
-    .mapa-container,
-    .sobre-nos,
-    .contato {
-        grid-template-columns: 1fr;
-        /* Empilha no celular */
-        flex-direction: column;
-    }
-
-    .alerta-eletronico {
-        flex-direction: column;
-        text-align: center;
+    .card:hover {
+        transform: none;                /* o card não sobe (só para quem pediu menos movimento) */
     }
 }
