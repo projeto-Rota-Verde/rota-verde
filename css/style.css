@@ -86,16 +86,21 @@ ul {
    2. HEADER (Cabeçalho)
    ================================================================= */
 
-/* Barra do topo com logo, menu e botão */
+/* Barra do topo fixa ao deslizar */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
-  /* coloca logo, menu e botão lado a lado */
   align-items: center;
-  /* alinha tudo no meio da altura */
-  padding: 5px 2%;
-  /* 5px em cima/embaixo, 2% nas laterais */
+  padding: 5px 5%;
   background-color: var(--texto-claro);
-  /* fundo branco */
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Evita que o cabeçalho fixo cubra o início das seções ao clicar nos links */
+section[id] {
+  scroll-margin-top: 75px;
 }
 
 /* Tamanho do ícone do logo */
@@ -255,7 +260,7 @@ ul {
 
 /* Frase embaixo do título */
 .hero p {
-  font-size: 22px;
+  font-size: 24px;
   /* tamanho da letra */
   font-style: normal;
   /* sem itálico */
@@ -295,30 +300,20 @@ ul {
 
 /* Botão redondo "?" no canto do hero */
 .btn-ajuda {
-  position: absolute;
-  /* posiciona em relação ao hero */
-  bottom: 20px;
-  /* 20px da borda de baixo */
-  right: 20px;
-  /* 20px da borda da direita */
-  width: 40px;
-  /* largura */
-  height: 40px;
-  /* altura (igual à largura = círculo) */
+  position: fixed;    /* 👈 Isso faz ele flutuar na tela inteira */
+  bottom: 30px;       /* 30px do chão da tela */
+  right: 30px;        /* 30px da direita da tela */
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
-  /* 50% = círculo perfeito */
   background-color: var(--verde-principal);
-  /* fundo verde */
   color: var(--texto-claro);
-  /* "?" branco */
   border: none;
-  /* sem borda */
-  font-size: 1.2rem;
-  /* tamanho do "?" */
+  font-size: 1.4rem;
   font-weight: bold;
-  /* negrito */
   cursor: pointer;
-  /* mãozinha ao passar o mouse */
+  z-index: 9999;      /* 👈 Garante que ele fique por cima de TUDO */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 /* =================================================================
@@ -355,7 +350,7 @@ ul {
 
 /* Título da seção */
 .o-que-reciclar h2 {
-  font-size: 2.4rem;
+  font-size: 2.5rem;
   /* tamanho grande */
   font-weight: 700;
   /* negrito */
@@ -406,8 +401,8 @@ ul {
 
 /* Círculo verde do ícone */
 .card-icone {
-  background-color: var(--verde-claro);
-  /* fundo verde claro */
+  background-color: var(--verde-principal);
+   /* fundo verde médio, o ícone aparece melhor em cima */
   width: 88px;
   /* largura */
   height: 88px;
@@ -472,8 +467,8 @@ ul {
   /* largura */
   height: 88px;
   /* altura */
-  background-color: #ffea00;
-  /* amarelo */
+   background-color: #f2c94c;
+   /* amarelo mais suave, combina com o verde do site */
   border-radius: 50%;
   /* círculo */
   display: flex;
@@ -488,7 +483,7 @@ ul {
 
 /* Título do alerta */
 .alerta-eletronico h3 {
-  font-size: 1.9rem;
+  font-size: 2rem;
   /* tamanho grande */
   font-weight: 600;
   /* semi-negrito */
@@ -520,11 +515,11 @@ ul {
 
 /* Título da seção */
 .ponto-coleta h2 {
-  font-size: 2rem;
+  font-size: 2.5rem;
   /* tamanho */
   margin-bottom: 30px;
   /* espaço embaixo */
-  color: var(--verde-escuro);
+   color: #1f2d24;
   /* verde escuro */
 }
 
@@ -611,6 +606,156 @@ ul {
   /* escurece */
 }
 
+
+/* =================================================================
+   LISTA DE BAIRROS PERSONALIZADA (lista arredondada + seta que gira)
+   ================================================================= */
+
+/* Caixa que envolve a barra e a lista */
+.seletor-bairro {
+  position: relative;
+  /* serve de referência para a lista ficar logo embaixo da barra */
+  z-index: 30;
+  /* fica acima dos filtros quando a lista abre */
+}
+
+/* A barra inteira vira clicável */
+.barra-busca {
+  cursor: pointer;
+  /* mãozinha ao passar o mouse */
+}
+
+/* Select de verdade: continua existindo, mas escondido */
+.barra-busca .select-escondido {
+  position: absolute;
+  /* tira do fluxo da barra */
+  width: 1px;
+  /* tamanho mínimo */
+  height: 1px;
+  /* tamanho mínimo */
+  padding: 0;
+  /* sem espaço interno */
+  opacity: 0;
+  /* invisível */
+  pointer-events: none;
+  /* não recebe cliques */
+}
+
+/* Texto que aparece dentro da barra */
+.barra-texto {
+  flex: 1;
+  /* ocupa todo o espaço livre da barra */
+  padding: 15px 10px;
+  /* espaço interno */
+  font-size: 1rem;
+  /* tamanho da letra */
+  font-family: var(--fonte-principal);
+  /* mesma fonte do site */
+  color: var(--texto-escuro);
+  /* cor do bairro escolhido */
+  user-select: none;
+  /* não deixa selecionar o texto ao clicar */
+}
+
+/* Texto cinza quando ainda não escolheu nenhum bairro */
+.barra-texto.vazio {
+  color: #5f6b62;
+  /* cinza esverdeado (placeholder) */
+}
+
+/* A setinha dentro da bolinha verde */
+.barra-busca button svg {
+  transition: transform 0.3s ease;
+  /* o giro acontece devagar e suave */
+}
+
+/* Seta gira meia volta quando a lista está aberta */
+.seletor-bairro.aberto .barra-busca button svg {
+  transform: rotate(180deg);
+  /* vira a seta para cima */
+}
+
+/* A lista de bairros (fechada por padrão) */
+.lista-bairros {
+  position: absolute;
+  /* flutua em cima do conteúdo, sem empurrar nada */
+  top: calc(100% + 8px);
+  /* logo embaixo da barra, com 8px de espaço */
+  left: 0;
+  /* começa na borda esquerda da barra */
+  right: 0;
+  /* termina na borda direita da barra */
+  background-color: #ffffff;
+  /* fundo branco */
+  border: 1px solid var(--verde-claro);
+  /* borda verde clara, igual à da barra */
+  border-radius: 24px;
+  /* cantos arredondados */
+  padding: 8px;
+  /* espaço entre a borda e os itens */
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  /* sombra suave embaixo */
+  max-height: 320px;
+  /* se tiver muitos bairros, ganha rolagem */
+  overflow-y: auto;
+  /* rolagem vertical só quando precisa */
+  opacity: 0;
+  /* começa invisível */
+  visibility: hidden;
+  /* e não recebe cliques enquanto fechada */
+  transform: translateY(-8px);
+  /* começa 8px mais pra cima */
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+  /* ao fechar: some suavemente e só depois fica "escondida" de vez */
+}
+
+/* Lista aberta */
+.seletor-bairro.aberto .lista-bairros {
+  opacity: 1;
+  /* fica visível */
+  visibility: visible;
+  /* volta a receber cliques */
+  transform: translateY(0);
+  /* desce até a posição final */
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+  /* ao abrir: fica clicável na hora (sem esperar a animação) */
+}
+
+/* Cada bairro da lista */
+.lista-bairros li {
+  padding: 12px 20px;
+  /* espaço interno de cada item */
+  border-radius: 16px;
+  /* cantos arredondados no item */
+  font-size: 1rem;
+  /* tamanho da letra */
+  color: var(--texto-escuro);
+  /* cor do texto */
+  cursor: pointer;
+  /* mãozinha */
+  transition: background-color 0.2s;
+  /* troca de cor suave */
+}
+
+/* Item com o mouse em cima ou selecionado pelo teclado */
+.lista-bairros li:hover,
+.lista-bairros li:focus {
+  background-color: #dfebe1;
+  /* verde bem clarinho */
+  outline: none;
+  /* o fundo já mostra onde está */
+}
+
+/* Item que está escolhido agora */
+.lista-bairros li.selecionado {
+  background-color: var(--verde-principal);
+  /* verde médio */
+  color: #ffffff;
+  /* texto branco */
+  font-weight: 600;
+  /* um pouco mais grosso */
+}
+
 /* Caixa dos filtros de material */
 .filtros {
   display: flex;
@@ -689,6 +834,12 @@ ul {
   color: #5c4a00;                   /* marrom escuro, fácil de ler no amarelo */
 }
 
+/* Animação do aviso: sobe e aparece suavemente (o JS coloca essa classe) */
+#aviso-coleta.animar-aviso {
+  animation: subirFluido 0.5s ease-out forwards;
+  /* usa a mesma animação do mapa, que está lá embaixo na seção 10 */
+}
+
 
 /* Área do mapa: card de informações + mapa */
 .mapa-container {
@@ -721,6 +872,14 @@ ul {
   /* cantos arredondados */
   padding: 20px;
   /* espaço interno */
+    flex: 1;
+  /* cada card cresce e divide a altura da coluna igualmente */
+  display: flex;
+  /* organiza o conteúdo do card */
+  flex-direction: column;
+  /* título em cima, texto embaixo */
+  justify-content: center;
+  /* centraliza o conteúdo na vertical dentro do card */
 }
 
 /* Título pequeno do card de informação */
@@ -779,20 +938,104 @@ ul {
 
 /* Título */
 .texto-sobre h2 {
-  font-size: 2rem;
+  font-size: 2.5rem;
   /* tamanho */
-  color: var(--verde-escuro);
+   color: #1f2d24;
   /* verde escuro */
-  margin-bottom: 20px;
+   margin-bottom: 32px;
   /* espaço embaixo */
 }
 
 /* Parágrafos */
 .texto-sobre p {
-  color: var(--texto-cinza);
-  /* cinza */
-  margin-bottom: 15px;
-  /* espaço embaixo */
+    color: #323c34;
+  /* verde acinzentado escuro, mais fácil de ler que o cinza */
+  margin-bottom: 36px;
+  /* espaço entre o parágrafo e os destaques */
+  font-size: 1.125rem;
+  /* 18px */
+  line-height: 1.5;
+  /* espaço entre as linhas */
+}
+
+/* Lista dos 3 destaques (Pesquisa, Extensão, Laranjal) */
+.destaques-sobre {
+  display: flex;
+  /* organiza os destaques */
+  flex-direction: column;
+  /* um embaixo do outro */
+  gap: 20px;
+  /* espaço entre os destaques */
+}
+
+/* Cada destaque: círculo do ícone de um lado, texto do outro */
+.destaques-sobre li {
+  display: flex;
+  /* ícone e texto lado a lado */
+  align-items: center;
+  /* alinha no meio da altura */
+  gap: 16px;
+  /* espaço entre o ícone e o texto */
+}
+
+/* Círculo claro atrás do ícone */
+.destaque-icone {
+  width: 48px;
+  /* largura do círculo */
+  height: 48px;
+  /* altura igual = círculo */
+  border-radius: 50%;
+  /* círculo perfeito */
+  background-color: #dfebe1;
+  /* verde bem clarinho */
+  display: flex;
+  /* para centralizar o ícone */
+  justify-content: center;
+  /* centraliza na horizontal */
+  align-items: center;
+  /* centraliza na vertical */
+  flex-shrink: 0;
+  /* impede o círculo de amassar */
+}
+
+/* O ícone dentro do círculo */
+.destaque-icone svg {
+  width: 24px;
+  /* largura do ícone */
+  height: 24px;
+  /* altura do ícone */
+  fill: none;
+  /* sem preenchimento, só o traço */
+  stroke: #1f2d24;
+  /* cor do traço: verde quase preto */
+  stroke-width: 2;
+  /* espessura do traço */
+  stroke-linecap: round;
+  /* pontas do traço arredondadas */
+  stroke-linejoin: round;
+  /* cantos do traço arredondados */
+}
+
+/* Título do destaque (Pesquisa, Extensão...) */
+.destaque-texto strong {
+  display: block;
+  /* ocupa a linha de cima */
+  font-size: 1.125rem;
+  /* 18px */
+  font-weight: 500;
+  /* medium */
+  color: #1f2d24;
+  /* verde quase preto */
+}
+
+/* Frase embaixo do título */
+.destaque-texto span {
+  display: block;
+  /* ocupa a linha de baixo */
+  font-size: 0.875rem;
+  /* 14px */
+  color: #323c34;
+  /* verde acinzentado escuro */
 }
 
 /* Linha "Orientação: ..." */
@@ -800,27 +1043,208 @@ ul {
   font-size: 0.85rem;
   /* pequena */
   font-style: italic;
-  /* itálico */
+  /* itálico */  
+  margin-top: 40px;
+  /* espaço entre os destaques e a linha da orientação */
 }
 
-/* Lado da imagem */
 .imagem-sobre {
-  flex: 1;
-  /* ocupa metade do espaço */
+  flex: 1.5;
+  display: flex;
+  justify-content: center;
+  /* Centraliza a imagem no espaço dela */
+  align-items: center;
+  position: relative;
+  /* Útil para caso você queira colocar as folhas por trás depois */
 }
 
 /* A foto da equipe */
 .imagem-sobre img {
   width: 100%;
-  /* ocupa toda a largura do lado dela */
-  border-radius: 15px;
-  /* cantos arredondados */
-  clip-path: polygon(10% 0,
-      100% 0,
-      100% 100%,
-      0 100%);
-  /* corta o canto superior esquerdo na diagonal */
+   display: block;
+  height: auto;
+  
+
+  filter: drop-shadow(0px 20px 30px rgba(30, 79, 50, 0.2));
 }
+
+/* =================================================================
+   ROSTOS DA EQUIPE: nome e função aparecem ao passar o mouse
+   ================================================================= */
+
+/* Caixa do tamanho da foto: serve de referência pros rostos */
+.foto-equipe {
+  position: relative;
+  /* os rostos clicáveis se posicionam dentro dela */
+  width: 90%;
+  /* mesmo tamanho que a foto tinha antes */
+}
+
+/* Área invisível em cima de cada rosto */
+.pessoa {
+  position: absolute;
+  /* fica solta em cima da foto (left e top vêm do HTML) */
+  width: 11%;
+  /* largura da área do rosto (em % da foto) */
+  aspect-ratio: 1 / 1;
+  /* altura igual à largura = círculo */
+  transform: translate(-50%, -50%);
+  /* centraliza a área no ponto left/top */
+  border: 0;
+  /* sem borda de botão */
+  padding: 0;
+  /* sem espaço interno */
+  font-family: inherit;
+  /* usa a mesma fonte do site (botão não herda sozinho) */
+  border-radius: 50%;
+  /* formato de círculo */
+  background: transparent;
+  /* invisível */
+  cursor: pointer;
+  /* mãozinha ao passar o mouse */
+  z-index: 2;
+  /* fica acima da foto */
+  transition: box-shadow 0.25s ease;
+  /* o anel aparece suavemente */
+}
+
+/* Rosto em destaque (sem círculo, só aparece a etiqueta) */
+.pessoa:hover,
+.pessoa:focus {
+  outline: none;
+  /* sem contorno do navegador */
+  z-index: 10;
+}
+
+/* Etiqueta com nome e função (escondida por padrão) */
+.pessoa-etiqueta {
+  position: absolute;
+  /* flutua embaixo do rosto */
+  top: calc(100% + 12px);
+  /* 12px abaixo do rosto */
+  left: 50%;
+  /* começa no meio do rosto... */
+  transform: translate(-50%, -6px);
+  /* ...centraliza e deixa 6px mais pra cima (de onde ela desce) */
+  display: flex;
+  /* nome em cima, função embaixo */
+  flex-direction: column;
+  /* um embaixo do outro */
+  gap: 2px;
+  /* espaço entre nome e função */
+  padding: 10px 18px;
+  /* espaço interno da etiqueta */
+  background-color: #ffffff;
+  /* fundo branco */
+  border-radius: 14px;
+  /* cantos arredondados */
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  /* sombra suave */
+  white-space: nowrap;
+  /* o nome não quebra em duas linhas */
+  text-align: center;
+  /* texto centralizado */
+  opacity: 0;
+  /* começa invisível */
+  visibility: hidden;
+  /* e não atrapalha cliques */
+  pointer-events: none;
+  /* o mouse atravessa a etiqueta */
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+  /* ao sumir: some suave e depois esconde de vez */
+}
+
+/* Setinha da etiqueta apontando pro rosto */
+.pessoa-etiqueta::before {
+  content: "";
+  /* é só um desenho, sem texto */
+  position: absolute;
+  /* fica no topo da etiqueta */
+  top: -6px;
+  /* metade pra fora da etiqueta */
+  left: 50%;
+  /* no meio */
+  width: 12px;
+  /* largura do quadradinho */
+  height: 12px;
+  /* altura do quadradinho */
+  background-color: #ffffff;
+  /* mesma cor da etiqueta */
+  transform: translateX(-50%) rotate(45deg);
+  /* centraliza e gira 45° = vira uma setinha */
+  border-radius: 2px;
+  /* ponta levemente arredondada */
+}
+
+
+/* Folhinha no canto da etiqueta */
+.pessoa-etiqueta::after {
+  content: "";
+  /* é só um desenho, sem texto */
+  position: absolute;
+  /* fica presa na etiqueta */
+  top: -18px;
+  /* sobe 18px pra fora da etiqueta */
+  right: -12px;
+  /* sai 12px pra fora do canto direito */
+  width: 26px;
+  /* largura da folha */
+  height: 40px;
+  /* altura da folha */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200'%3E%3Cpath d='M50 200 C 2 152, 4 52, 72 0 C 104 62, 100 152, 50 200 Z' fill='%233f7f3b'/%3E%3C/svg%3E");
+  /* desenho da folha verde (já está dentro do código, não precisa de arquivo) */
+  background-size: contain;
+  /* a folha cabe inteira na caixinha dela */
+  background-repeat: no-repeat;
+  /* não repete o desenho */
+  transform-origin: 50% 100%;
+  /* a folha gira a partir da base, como se brotasse */
+  transform: rotate(0deg) scale(0.4);
+  /* começa pequenininha e reta */
+  transition: transform 0.4s ease 0.1s;
+  /* cresce e gira devagar, um pouquinho depois da etiqueta aparecer */
+}
+
+/* Folhinha brota quando a etiqueta aparece */
+.pessoa:hover .pessoa-etiqueta::after,
+.pessoa:focus .pessoa-etiqueta::after {
+  transform: rotate(30deg) scale(1);
+  /* cresce até o tamanho normal e inclina 30° */
+}
+
+/* Etiqueta aparece quando passa o mouse (ou foca com Tab / toque) */
+.pessoa:hover .pessoa-etiqueta,
+.pessoa:focus .pessoa-etiqueta {
+  opacity: 1;
+  /* fica visível */
+  visibility: visible;
+  /* e volta a existir */
+  transform: translate(-50%, 0);
+  /* desce até a posição final */
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+  /* ao aparecer: sem atraso */
+}
+
+/* Nome da pessoa */
+.pessoa-etiqueta strong {
+  font-size: 0.95rem;
+  /* 15px */
+  font-weight: 600;
+  /* semibold */
+  color: #1f2d24;
+  /* verde quase preto */
+}
+
+/* Função da pessoa no projeto */
+.pessoa-papel {
+  font-size: 0.8rem;
+  /* 13px */
+  font-weight: 500;
+  /* medium */
+  color: #3e7d4f;
+  /* verde médio */
+}
+
 
 /* =================================================================
    7. CONTATO E FORMULÁRIO
@@ -851,6 +1275,7 @@ ul {
 /* -----------------------------------------------------------------
    FOLHAS DECORATIVAS (ficam no fundo, atrás do conteúdo)
    ----------------------------------------------------------------- */
+
 .contato::before,
 .contato::after {
   content: "";
@@ -924,8 +1349,8 @@ ul {
 
 /* Título "Vamos conversar?" */
 .info-contato h2 {
-  font-size: 3rem;
-  /* 48px, igual ao Figma */
+  font-size: 2.5rem;
+  /* 40px, igual ao Figma */
   font-weight: 700;
   /* negrito */
   margin-bottom: 20px;
@@ -988,7 +1413,7 @@ ul {
   /* ocupa uma linha só dele (fica em cima) */
   font-size: 1rem;
   /* 16px */
-  color: #a0bf6f;
+   color: #d3e6b8;
   /* verde-claro do Figma */
 }
 
@@ -1106,21 +1531,28 @@ ul {
   /* se faltar espaço, quebra a linha */
   gap: 12px;
   /* espaço entre as pílulas */
+    position: relative;
+  /* serve de referência pro radio escondido */
+  
 }
-
-/* Esconde a bolinha padrão do radio (o label vira o botão) */
 .radios input[type="radio"] {
-  display: none;
-  /* some com a bolinha */
+  position: absolute;
+  /* tira o radio do fluxo da página, mas ele continua existindo pro teclado */
+  opacity: 0;
+  /* fica invisível (a pílula do label é quem aparece) */
+  width: 0;
+  /* sem largura */
+  height: 0;
+  /* sem altura, então não ocupa espaço */
 }
 
 /* O label vira a pílula clicável */
 .input-group .radios label {
   margin: 0;
   /* tira a margem herdada dos outros rótulos */
-  padding: 0 20px;
+  padding: 8px 20px;
   /* espaço interno nas laterais */
-  height: 40px;
+  height: auto;
   /* altura do Figma */
   display: flex;
   /* para centralizar o texto na vertical */
@@ -1140,6 +1572,7 @@ ul {
   /* mãozinha */
   transition: 0.3s;
   /* animação suave na troca de cor */
+   min-height: 40px; /* Garante que as pílulas menores continuem do mesmo tamanho */
 }
 
 /* Pílula selecionada: o "+" significa "o label logo depois do radio marcado" */
@@ -1250,8 +1683,8 @@ ul {
 
 /* Frase "Pequenas escolhas, grandes impactos" */
 .footer-lema {
-  font-size: 0.94rem;
-  /* 15px */
+  font-size: 1rem;
+  /* 16px */
   color: #a2bf6e;
   /* verde-claro */
   margin-bottom: 21px;
@@ -1352,18 +1785,80 @@ ul {
 }
 
 /* =================================================================
+   FOCO (contorno que aparece quando se navega pelo teclado)
+   ================================================================= */
+
+/* Barra de busca: ganha borda e brilho verde quando o select está selecionado */
+.barra-busca:focus-within {
+  border-color: var(--verde-principal);
+  /* borda fica verde média */
+  box-shadow: 0 0 0 3px rgba(74, 139, 82, 0.25);
+  /* anel verde suave em volta da barra */
+}
+
+/* Campos do formulário quando você clica ou chega com Tab */
+.input-group input[type="text"]:focus,
+.input-group input[type="email"]:focus,
+.input-group textarea:focus {
+  border-color: #1e4f32;
+  /* borda verde escura */
+  box-shadow: 0 0 0 3px rgba(30, 79, 50, 0.25);
+  /* anel verde suave em volta do campo */
+}
+
+/* Botões e pílulas quando você chega neles com a tecla Tab */
+.filtro:focus-visible,
+.barra-busca button:focus-visible,
+.btn-enviar:focus-visible,
+.btn-primario:focus-visible,
+.btn-contato:focus-visible,
+.btn-ajuda:focus-visible,
+.radios input[type="radio"]:focus-visible+label {
+  outline: 3px solid var(--verde-principal);
+  /* contorno verde grosso e bem visível */
+  outline-offset: 3px;
+  /* afasta o contorno 3px do botão */
+}
+
+/* =================================================================
    9. RESPONSIVIDADE (Para celular)
    ================================================================= */
 
 /* Tudo aqui dentro só vale em telas de até 768px de largura */
 @media (max-width: 768px) {
 
-  /* Cabeçalho vira coluna */
+  /* Cabeçalho fixo e compacto no celular */
   .header {
-    flex-direction: column;
-    /* logo, menu e botão um embaixo do outro */
-    gap: 15px;
-    /* espaço entre eles */
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 4%;
+  }
+
+  .navbar {
+    order: 3;
+    width: 100%;
+    margin: 4px 0 0;
+    overflow-x: auto;
+  }
+
+  .navbar ul {
+    gap: 16px;
+  }
+
+  .navbar a {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .btn-contato {
+    padding: 6px 14px;
+    font-size: 14px;
+  }
+
+  section[id] {
+    scroll-margin-top: 95px;
   }
 
   /* Título do hero menor */
@@ -1487,4 +1982,91 @@ ul {
     .card:hover {
         transform: none;                /* o card não sobe (só para quem pediu menos movimento) */
     }
+}
+
+
+  .imagem-sobre img {
+    width: 100%; /* No celular, ocupa tudo */
+  }
+/* =================================================================
+   11. MODAL DE AJUDA (TUTORIAL)
+   ================================================================= */
+
+.modal-ajuda-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-ajuda-backdrop[hidden] {
+  display: none;
+}
+
+.modal-ajuda {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  background-color: var(--texto-claro);
+  color: var(--texto-escuro);
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  animation: subirFluido 0.3s ease-out forwards;
+}
+
+.modal-ajuda h2 {
+  font-size: 1.75rem;
+  color: var(--verde-escuro);
+  margin-bottom: 18px;
+}
+
+.passos-ajuda {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.modal-ajuda-fechar {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--off-white);
+  color: var(--verde-escuro);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-ajuda-fechar:hover {
+  background-color: var(--verde-fundo-suave);
+}
+
+.modal-ajuda-ok {
+  border: none;
+  cursor: pointer;
+  padding: 12px 26px;
+  font-family: var(--fonte-principal);
+  background-color: var(--verde-principal); /* Garante o verde */
+  color: #fff; /* Garante o texto branco */
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-radius: 30px;
+  transition: background 0.3s;
+}
+
+.modal-ajuda-ok:hover {
+  background-color: var(--verde-escuro);
 }

@@ -163,12 +163,129 @@ selectBairro.addEventListener('change', () => {
     esconderMapa();         // o mapa se recolhe
 });
 
-// Clicar na bolinha verde abre a lista de bairros
-document.querySelector('.barra-busca button').addEventListener('click', () => {
-    if (selectBairro.showPicker) {
-        selectBairro.showPicker();      // abre o select (navegadores novos)
+// =================================================================
+// 7. LISTA DE BAIRROS PERSONALIZADA (lista arredondada + seta que gira)
+// =================================================================
+const seletorBairro = document.querySelector('#seletor-bairro');     // caixa que envolve a barra e a lista
+const barraBusca = document.querySelector('.barra-busca');           // a barra (pílula)
+const botaoSeta = document.querySelector('.barra-busca button');     // a bolinha verde com a seta
+const textoBairro = document.querySelector('#texto-bairro');         // texto mostrado dentro da barra
+const listaBairros = document.querySelector('#lista-bairros');       // a lista que abre
+const itensBairro = listaBairros.querySelectorAll('li');             // cada bairro da lista
+
+// Abre a lista (a seta gira porque o CSS vê a classe "aberto")
+function abrirLista(focarItem) {
+    seletorBairro.classList.add('aberto');                           // liga a classe "aberto"
+    botaoSeta.setAttribute('aria-expanded', 'true');                 // avisa leitores de tela que abriu
+    if (focarItem) {                                                 // se abriu pelo teclado...
+        void listaBairros.offsetWidth;                               // força o navegador a mostrar a lista antes (senão o foco falha)
+        const alvo = listaBairros.querySelector('li.selecionado') || itensBairro[0];
+        alvo.focus();                                                // ...leva o foco para o item atual
+    }
+}
+
+// Fecha a lista (a seta volta ao normal)
+function fecharLista() {
+    seletorBairro.classList.remove('aberto');                        // tira a classe "aberto"
+    botaoSeta.setAttribute('aria-expanded', 'false');                // avisa leitores de tela que fechou
+}
+
+// Escolhe um bairro da lista
+function escolherBairro(item) {
+    const valor = item.dataset.valor;                                // ex.: "laranjal" (vazio = nenhum)
+
+    itensBairro.forEach(i => {                                       // limpa a marcação de todos
+        i.classList.remove('selecionado');
+        i.setAttribute('aria-selected', 'false');
+    });
+    item.setAttribute('aria-selected', 'true');                      // marca o escolhido para leitores de tela
+    if (valor !== '') item.classList.add('selecionado');             // destaque verde (menos no "Selecione")
+
+    textoBairro.textContent = item.textContent;                      // mostra o nome na barra
+    textoBairro.classList.toggle('vazio', valor === '');             // cinza se não escolheu nada
+
+    selectBairro.value = valor;                                      // guarda no select escondido
+    selectBairro.dispatchEvent(new Event('change'));                 // avisa o código lá de cima (zera filtros, esconde mapa)
+
+    fecharLista();                                                   // fecha a lista
+    botaoSeta.focus();                                               // devolve o foco para a bolinha
+}
+
+// Clicar na barra (ou na bolinha) abre/fecha a lista
+barraBusca.addEventListener('click', (e) => {
+    if (seletorBairro.classList.contains('aberto')) {
+        fecharLista();                                               // se estava aberta, fecha
     } else {
-        selectBairro.focus();           // plano B para navegadores antigos
+        abrirLista(e.detail === 0);                                  // detail 0 = veio do teclado (Enter/Espaço)
     }
 });
 
+// Teclado na bolinha: seta pra baixo abre, Esc fecha
+botaoSeta.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+        e.preventDefault();                                          // não rola a página
+        abrirLista(true);                                            // abre e foca no item
+    } else if (e.key === 'Escape') {
+        fecharLista();                                               // fecha
+    }
+});
+
+// Cada item: clique e teclado
+itensBairro.forEach(item => {
+    item.addEventListener('click', () => escolherBairro(item));      // clique escolhe
+
+    item.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            (item.nextElementSibling || item).focus();               // próximo item
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            (item.previousElementSibling || item).focus();           // item anterior
+        } else if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            escolherBairro(item);                                    // Enter ou Espaço escolhe
+        } else if (e.key === 'Escape') {
+            fecharLista();                                           // Esc fecha
+            botaoSeta.focus();                                       // e volta o foco para a bolinha
+        } else if (e.key === 'Tab') {
+            fecharLista();                                           // Tab sai da lista
+        }
+    });
+});
+
+// Clicar fora da lista fecha
+document.addEventListener('click', (e) => {
+    if (!seletorBairro.contains(e.target)) fecharLista();            // clique fora = fecha
+});
+
+// =================================================================
+// 8. MODAL DE AJUDA (TUTORIAL DO SITE)
+// =================================================================
+const botaoAjuda = document.querySelector('.btn-ajuda');
+const modalAjuda = document.querySelector('#modal-ajuda');
+const fecharModalAjuda = document.querySelector('#fechar-modal-ajuda');
+const entendiModalAjuda = document.querySelector('#entendi-modal-ajuda');
+
+function abrirModalAjuda() {
+    if (!modalAjuda) return;
+    modalAjuda.hidden = false;
+    fecharModalAjuda?.focus();
+}
+
+function fecharModalAjudaFn() {
+    if (!modalAjuda || modalAjuda.hidden) return;
+    modalAjuda.hidden = true;
+    botaoAjuda?.focus();
+}
+
+botaoAjuda?.addEventListener('click', abrirModalAjuda);
+fecharModalAjuda?.addEventListener('click', fecharModalAjudaFn);
+entendiModalAjuda?.addEventListener('click', fecharModalAjudaFn);
+
+modalAjuda?.addEventListener('click', (e) => {
+    if (e.target === modalAjuda) fecharModalAjudaFn();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') fecharModalAjudaFn();
+});

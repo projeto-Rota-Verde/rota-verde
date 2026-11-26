@@ -1,0 +1,45 @@
+<?php
+// Verifica se o formulário foi enviado via POST
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    
+    // 1. Pega os dados e limpa para evitar códigos maliciosos
+    $nome = strip_tags($_POST['nome']);
+    $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
+    $assunto = strip_tags($_POST['assunto']);
+    $mensagem = strip_tags($_POST['mensagem']);
+
+    // 2. Verifica se os campos essenciais estão vazios
+    if (empty($nome) || empty($email) || empty($mensagem)) {
+        echo "<script>alert('Por favor, preencha todos os campos.'); window.history.back();</script>";
+        exit;
+    }
+
+    // 3. Configura o e-mail de destino
+    $para = "proj.rotaverde@gmail.com"; // O e-mail de vocês
+    $titulo = "Novo Contato do Site: " . $assunto;
+    
+    // Monta o corpo do e-mail
+    $corpo = "Você recebeu uma nova mensagem do site Rota Verde.\n\n";
+    $corpo .= "Nome: " . $nome . "\n";
+    $corpo .= "E-mail: " . $email . "\n";
+    $corpo .= "Assunto: " . $assunto . "\n\n";
+    $corpo .= "Mensagem:\n" . $mensagem . "\n";
+
+    // Cabeçalhos (define quem está enviando)
+    $cabecalhos = "From: " . $email . "\r\n";
+    $cabecalhos .= "Reply-To: " . $email . "\r\n";
+
+    // 4. Tenta enviar o e-mail
+    if (mail($para, $titulo, $corpo, $cabecalhos)) {
+        // Deu certo! Redireciona de volta para o site com um aviso
+        echo "<script>alert('Mensagem enviada com sucesso! Entraremos em contato em breve.'); window.location.href='../index.html#contato';</script>";
+    } else {
+        // Deu erro
+        echo "<script>alert('Ocorreu um erro ao enviar. Tente novamente mais tarde.'); window.history.back();</script>";
+    }
+} else {
+    // Se alguém tentar acessar o arquivo direto, manda de volta pro site
+    header("Location: ../index.html");
+    exit;
+}
+?>
