@@ -289,3 +289,43 @@ modalAjuda?.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') fecharModalAjudaFn();
 });
+
+
+// MENU RESPONSIVO
+const header = document.querySelector(".header");
+const botaoMenu = document.querySelector(".btn-menu-mobile");
+
+if (header && botaoMenu) {
+    botaoMenu.addEventListener("click", () => {
+        const aberto = header.classList.toggle("menu-aberto");
+
+        botaoMenu.setAttribute("aria-expanded", aberto);
+    });
+
+    document.querySelectorAll(".navbar a").forEach(link => {
+        link.addEventListener("click", () => {
+            header.classList.remove("menu-aberto");
+            botaoMenu.setAttribute("aria-expanded", "false");
+        });
+    });
+}
+// CABEÇALHO: ao rolar, o texto "rota verde" some e fica só o ícone
+if (header) {
+    let esperando = false;
+
+    const atualizarCabecalho = () => {
+        const y = window.scrollY;
+        if (y > 40) header.classList.add("rolou");        // desceu: encolhe
+        else if (y < 10) header.classList.remove("rolou"); // voltou ao topo: volta ao normal
+        esperando = false;
+    };
+
+    window.addEventListener("scroll", () => {
+        if (!esperando) {
+            esperando = true;
+            requestAnimationFrame(atualizarCabecalho);   // roda uma vez por quadro
+        }
+    }, { passive: true });
+
+    atualizarCabecalho();
+}
