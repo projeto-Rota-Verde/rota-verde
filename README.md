@@ -63,6 +63,7 @@ O grande diferencial do site é ser desenhado especificamente para atender pesso
 
 ## 📁 6. Arquitetura do Projeto
 
+```text
 rota-verde/
 ├── assets/
 │   └── imagens/
@@ -75,6 +76,7 @@ rota-verde/
 ├── php/                 # Arquivos de backend (processamento de formulário)
 ├── index.html           # Arquivo HTML principal
 └── README.md            # Documentação do projeto
+```
 
 ## 🗺️ 7. Processo do Projeto
 
