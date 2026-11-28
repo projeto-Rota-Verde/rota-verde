@@ -1,92 +1,75 @@
+/*
+  SUMÁRIO
+  1. Variáveis e reset — cores, fontes e regras base.
+  2. Cabeçalho — logo, navegação e menu mobile.
+  3. Banner principal — imagem de fundo, título e botão.
+  4. O que reciclar — cards de materiais e alerta eletrônico.
+  5. Ponto de coleta — bairro, filtros, informações e mapa.
+  6. Sobre nós — texto, destaques e foto da equipe.
+  7. Contato — informações, formulário e folhas decorativas.
+  8. Rodapé — marca, links e créditos.
+  9. Acessibilidade — foco visível e movimento reduzido.
+  10. Responsividade — ajustes para tablet e celular.
+  11. Animações — entrada e saída do mapa e avisos.
+  12. Modal de ajuda — tutorial, botões e sobreposição.
+  13. Refinos finais — compatibilidade entre larguras e contêineres.
+*/
+
 /* =================================================================
    1. VARIÁVEIS E RESET
    ================================================================= */
 
-/* Importa a fonte Montserrat do Google Fonts (pesos 200 a 800).
-   O peso 200 (extra-light) é usado nos placeholders do formulário. */
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&display=swap");
 
-/* :root guarda as "variáveis" do site. Mudou a cor aqui, muda no site todo. */
 :root {
   --verde-escuro: #1e4b32;
-  /* verde bem escuro: títulos, alertas, rodapé de seções */
   --verde-principal: #4a8b52;
-  /* verde médio: botões e destaques */
   --verde-claro: #a0cf82;
-  /* verde claro: bordas e ícones dos cards */
   --verde-fundo-suave: #cddcc0;
-  /* verde suave: hover dos filtros (essa variável não existia, por isso o hover falhava) */
   --off-white: #f2f7f2;
-  /* branco levemente esverdeado: fundo dos cards */
   --texto-escuro: #333333;
-  /* cor padrão dos textos */
   --texto-claro: #ffffff;
-  /* branco: texto sobre fundo escuro */
   --texto-cinza: #666666;
-  /* cinza: textos secundários */
-
   --fonte-principal:
     "Montserrat", sans-serif;
-  /* fonte do site (sans-serif é a reserva se a Montserrat não carregar) */
 }
 
-/* Faz o clique nos links do menu rolar suavemente até a seção */
 html {
   scroll-behavior: smooth;
-  /* rolagem suave em vez de pular */
 }
 
-/* Reset: tira as margens e paddings padrão do navegador de TODOS os elementos */
 * {
   margin: 0;
-  /* zera margem externa */
   padding: 0;
-  /* zera espaço interno */
   box-sizing: border-box;
-  /* padding e borda entram na largura (facilita calcular tamanhos) */
 }
 
-/* Estilo base da página inteira */
 body {
   font-family: var(--fonte-principal);
-  /* usa a Montserrat em tudo */
   color: var(--texto-escuro);
-  /* cor padrão do texto */
   background-color: var(--texto-claro);
-  /* fundo branco */
   line-height: 1.6;
-  /* espaço entre linhas (1.6x o tamanho da fonte) */
 }
 
-/* Container opcional para limitar a largura e centralizar (hoje as seções usam padding) */
 .container {
   max-width: 1200px;
-  /* largura máxima do conteúdo */
   margin: 0 auto;
-  /* auto nas laterais = centraliza */
   padding: 0 20px;
-  /* respiro nas laterais */
 }
 
-/* Links sem sublinhado e com a cor do texto em volta */
 a {
   text-decoration: none;
-  /* tira o sublinhado padrão */
   color: inherit;
-  /* herda a cor do elemento pai */
 }
 
-/* Listas sem bolinhas */
 ul {
   list-style: none;
-  /* tira as bolinhas das listas */
 }
 
 /* =================================================================
    2. HEADER (Cabeçalho)
    ================================================================= */
 
-/* Barra do topo fixa ao deslizar */
 .header {
   position: sticky;
   top: 0;
@@ -98,211 +81,131 @@ ul {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
 
-/* Evita que o cabeçalho fixo cubra o início das seções ao clicar nos links */
 section[id] {
   scroll-margin-top: 75px;
 }
 
-/* Tamanho do ícone do logo */
 .header .logo img {
   margin-right: auto;
-  /* empurra o resto para a direita */
   width: 50px;
-  /* largura do ícone */
 }
 
-/* Grupo logo (ícone + texto) */
 .logo {
   display: flex;
-  /* ícone e texto lado a lado */
   align-items: center;
-  /* alinha no meio */
   gap: 10px;
-  /* espaço entre ícone e texto */
   margin-right: auto;
-  /* empurra o menu para a direita */
 }
 
-/* Texto "rota verde" em duas linhas */
 .logo-texto {
   display: flex;
-  /* organiza as duas palavras */
   flex-direction: column;
-  /* uma embaixo da outra */
   line-height: 0.85;
-  /* linhas bem coladas */
   font-weight: 800;
-  /* negrito forte */
   font-size: 1.6rem;
-  /* tamanho do texto do logo */
   letter-spacing: -0.5px;
-  /* letras levemente mais juntas */
 }
 
-/* Palavra "rota" (primeiro span) */
 .logo-texto span:nth-child(1) {
   color: var(--verde-escuro);
-  /* verde escuro */
 }
 
-/* Palavra "verde" (segundo span) */
 .logo-texto span:nth-child(2) {
   color: var(--verde-principal);
-  /* verde médio */
 }
 
-/* Área do menu */
 .navbar {
   margin-left: auto;
-  /* empurra o menu para a direita */
   margin-right: 40px;
-  /* espaço antes do botão Contato */
 }
 
-/* Lista de links do menu */
 .navbar ul {
   display: flex;
-  /* links lado a lado */
   align-items: center;
-  /* alinha no meio */
   gap: 40px;
-  /* espaço entre os links */
 }
 
-/* Cada link do menu */
 .navbar a {
   color: var(--texto-cinza);
-  /* cinza */
   font-weight: 400;
-  /* peso normal */
   font-size: 18px;
-  /* tamanho da letra */
   line-height: normal;
-  /* altura de linha padrão */
   transition: color 0.3s;
-  /* troca de cor suave */
 }
 
-/* Link do menu ao passar o mouse */
 .navbar a:hover {
   color: var(--verde-principal);
-  /* fica verde */
 }
 
-/* Botão "Contato" do cabeçalho */
 .btn-contato {
   background-color: var(--verde-principal);
-  /* fundo verde */
   color: var(--texto-claro);
-  /* texto branco */
   padding: 10px 24px;
-  /* espaço interno */
   border-radius: 30px;
-  /* cantos arredondados (pílula) */
   font-weight: 400;
-  /* peso normal */
   font-size: 18px;
-  /* tamanho da letra */
   line-height: normal;
-  /* altura de linha padrão */
   transition: background 0.3s;
-  /* troca de cor suave */
 }
 
-/* Botão Contato ao passar o mouse */
 .btn-contato:hover {
   background-color: var(--verde-escuro);
-  /* escurece */
 }
 
 /* =================================================================
    3. HERO (Banner Principal)
    ================================================================= */
 
-/* Faixa grande do topo, com a foto de fundo */
 .hero {
-  /* Camada escura por cima da foto (40% preto) + a foto de fundo.
-       O ../ sobe uma pasta (do css/ para a raiz do projeto). */
   background:
     linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
     url("../assets/imagens/img/fundo.png") center/cover no-repeat;
   padding: 120px 5%;
-  /* espaço interno: 120px em cima/embaixo, 5% nas laterais */
   color: var(--texto-claro);
-  /* texto branco */
   position: relative;
-  /* permite posicionar o botão "?" dentro do hero */
   min-height: 85vh;
-  /* altura mínima: 85% da altura da tela */
   display: flex;
-  /* alinha o conteúdo */
   align-items: center;
-  /* centraliza na vertical */
 }
 
-/* Caixa do texto do hero */
 .hero-content {
   max-width: 800px;
-  /* limita a largura do texto */
 }
 
-/* Título grande */
 .hero h1 {
   font-size: 4.5rem;
-  /* tamanho do título */
   line-height: 1.1;
-  /* linhas mais juntas */
   margin-bottom: 20px;
-  /* espaço embaixo */
   font-weight: 700;
-  /* negrito */
 }
 
-/* Frase embaixo do título */
 .hero p {
   font-size: 24px;
-  /* tamanho da letra */
   font-style: normal;
-  /* sem itálico */
   font-weight: 400;
-  /* peso normal */
   line-height: normal;
-  /* altura de linha padrão */
   margin-bottom: 60px;
-  /* espaço antes do botão */
 }
 
-/* Botão "Encontrar ponto de coleta" */
 .btn-primario {
   display: inline-block;
-  /* permite padding e margem no link */
   background-color: var(--verde-principal);
-  /* fundo verde */
   color: var(--texto-claro);
-  /* texto branco */
   padding: 15px 30px;
-  /* espaço interno */
   border-radius: 30px;
-  /* cantos arredondados */
   font-weight: 600;
-  /* semi-negrito */
   font-size: 1.1rem;
-  /* tamanho da letra */
   transition: background 0.3s;
-  /* troca de cor suave */
 }
 
-/* Botão ao passar o mouse */
 .btn-primario:hover {
   background-color: var(--verde-escuro);
-  /* escurece */
 }
 
-/* Botão redondo "?" no canto do hero */
 .btn-ajuda {
-  position: fixed;    /* 👈 Isso faz ele flutuar na tela inteira */
-  bottom: 30px;       /* 30px do chão da tela */
-  right: 30px;        /* 30px da direita da tela */
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -312,7 +215,7 @@ section[id] {
   font-size: 1.4rem;
   font-weight: bold;
   cursor: pointer;
-  z-index: 9999;      /* 👈 Garante que ele fique por cima de TUDO */
+  z-index: 10000;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
@@ -320,246 +223,145 @@ section[id] {
    4. O QUE RECICLAR (Cards e Alerta)
    ================================================================= */
 
-/* A seção inteira */
 .o-que-reciclar {
   padding: 60px 5% 0;
-  /* 60px em cima, 5% nas laterais, 0 embaixo */
   background-color: var(--texto-claro);
-  /* fundo branco */
 }
 
-/* Etiqueta pequena acima dos títulos (O QUE RECICLAR, PONTO DE COLETA...) */
 .tag-secao {
   display: inline-block;
-  /* permite borda só no tamanho do texto */
   font-size: 1rem;
-  /* tamanho da letra */
   font-weight: 400;
-  /* peso normal */
   color: #1e1e1e;
-  /* quase preto */
   text-transform: uppercase;
-  /* deixa tudo em maiúsculas */
   border-bottom: 2px solid var(--verde-escuro);
-  /* linha verde embaixo */
   padding: 0 12px 2px 0;
-  /* espaço: direita 12px, embaixo 2px */
   margin-bottom: 14px;
-  /* espaço antes do título */
 }
 
-/* Título da seção */
 .o-que-reciclar h2 {
   font-size: 2.5rem;
-  /* tamanho grande */
   font-weight: 700;
-  /* negrito */
   margin-bottom: 30px;
-  /* espaço antes dos cards */
   color: #1f2d24;
-  /* verde quase preto */
 }
 
-/* Grade dos 4 cards */
 .cards-grid {
   display: grid;
-  /* usa grade */
   grid-template-columns: repeat(4, 1fr);
-  /* 4 colunas do mesmo tamanho */
   gap: 36px;
-  /* espaço entre os cards */
   margin-bottom: 48px;
-  /* espaço antes do alerta */
 }
 
-/* Cada card (Papel, Plástico, Metal, Vidro) */
 .card {
   background-color: var(--off-white);
-  /* fundo off-white */
   padding: 16px;
-  /* espaço interno */
   border-radius: 30px;
-  /* cantos bem arredondados */
   text-align: left;
-  /* texto alinhado à esquerda */
   display: flex;
-  /* organiza o conteúdo */
   flex-direction: column;
-  /* um item embaixo do outro */
   min-height: 280px;
-  /* altura mínima, deixa os 4 iguais */
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-  /* faz a subida e a sombra acontecerem suavemente em 0,3 segundo */
 }
-/* Card ao passar o mouse: sobe um pouquinho e ganha sombra */
+
 .card:hover {
   transform: translateY(-8px);
-  /* sobe 8px (o valor negativo é para cima) */
   box-shadow: 0 12px 24px rgba(30, 75, 50, 0.15);
-  /* sombra verde bem suave embaixo do card */
 }
 
-/* Círculo verde do ícone */
 .card-icone {
   background-color: var(--verde-principal);
-   /* fundo verde médio, o ícone aparece melhor em cima */
   width: 88px;
-  /* largura */
   height: 88px;
-  /* altura (igual = círculo) */
   border-radius: 50%;
-  /* círculo perfeito */
   display: flex;
-  /* para centralizar o ícone */
   justify-content: center;
-  /* centraliza na horizontal */
   align-items: center;
-  /* centraliza na vertical */
   margin-bottom: 20px;
-  /* espaço embaixo */
   flex-shrink: 0;
-  /* impede o círculo de amassar */
 }
 
-/* Título do card (Papel, Plástico...) */
 .card h3 {
   font-size: 1.4rem;
-  /* tamanho */
   font-weight: 700;
-  /* negrito */
   margin-bottom: 30px;
-  /* espaço entre título e texto */
   color: #1a1a1a;
-  /* quase preto */
 }
 
-/* Texto do card */
 .card p {
   font-size: 1rem;
-  /* tamanho */
   color: #1a1a1a;
-  /* quase preto */
   line-height: 1.35;
-  /* espaço entre linhas */
 }
 
-/* Caixa verde de alerta (lixo eletrônico) */
 .alerta-eletronico {
   background-color: var(--verde-escuro);
-  /* fundo verde escuro */
   color: #fff;
-  /* texto branco */
   padding: 20px 24px;
-  /* espaço interno */
   border-radius: 35px;
-  /* cantos arredondados */
   display: flex;
-  /* ícone e texto lado a lado */
   align-items: flex-start;
-  /* ícone fica no topo, ao lado do título */
   gap: 20px;
-  /* espaço entre ícone e texto */
 }
 
-/* Círculo amarelo do ícone de alerta */
 .icone-alerta-wrapper {
   width: 88px;
-  /* largura */
   height: 88px;
-  /* altura */
    background-color: #f2c94c;
-   /* amarelo mais suave, combina com o verde do site */
   border-radius: 50%;
-  /* círculo */
   display: flex;
-  /* para centralizar o ícone */
   justify-content: center;
-  /* centraliza na horizontal */
   align-items: center;
-  /* centraliza na vertical */
   flex-shrink: 0;
-  /* impede de amassar */
 }
 
-/* Título do alerta */
 .alerta-eletronico h3 {
   font-size: 2rem;
-  /* tamanho grande */
   font-weight: 600;
-  /* semi-negrito */
   margin-bottom: 6px;
-  /* espaço embaixo */
 }
 
-/* Texto do alerta */
 .alerta-eletronico p {
   font-size: 1.35rem;
-  /* tamanho */
   line-height: 1.3;
-  /* espaço entre linhas */
   opacity: 1;
-  /* 100% visível (sem transparência) */
 }
 
 /* =================================================================
    5. PONTO DE COLETA
    ================================================================= */
 
-/* A seção inteira */
 .ponto-coleta {
   padding: 60px 5% 0;
-  /* 60px em cima, 5% nas laterais, 0 embaixo */
   background-color: var(--texto-claro);
-  /* fundo branco */
 }
 
-/* Título da seção */
 .ponto-coleta h2 {
   font-size: 2.5rem;
-  /* tamanho */
   margin-bottom: 30px;
-  /* espaço embaixo */
    color: #1f2d24;
-  /* verde escuro */
 }
 
-/* Barra de busca do bairro */
 .barra-busca {
   display: flex;
-  /* campo e botão lado a lado */
   align-items: center;
-  /* alinha no meio */
   background-color: var(--off-white);
-  /* fundo off-white */
   border-radius: 30px;
-  /* pílula */
   padding: 5px 20px;
-  /* espaço interno */
   margin-bottom: 20px;
-  /* espaço embaixo */
   border: 1px solid var(--verde-claro);
-  /* borda verde clara */
 }
 
-/* Campo de digitar o bairro */
 .barra-busca input {
   flex: 1;
-  /* ocupa todo o espaço livre */
   border: none;
-  /* sem borda */
   background: transparent;
-  /* fundo transparente (usa o da barra) */
   padding: 15px 10px;
-  /* espaço interno */
   font-size: 1rem;
-  /* tamanho da letra */
   outline: none;
-  /* tira o contorno azul ao clicar */
   color: var(--texto-escuro);
-  /* cor do texto digitado */
 }
 
-/* Select de bairro (visual igual ao input antigo) */
 .barra-busca select {
   flex: 1;
   border: none;
@@ -571,500 +373,303 @@ section[id] {
   font-family: var(--fonte-principal);
   cursor: pointer;
   appearance: none;
-  /* setinha nativa escondida — o botão verde faz esse papel */
 }
 
-/* Bolinha verde com a setinha */
 .barra-busca button {
   background-color: var(--verde-claro);
-  /* fundo verde claro */
   border: none;
-  /* sem borda */
   width: 48px;
-  /* largura da bolinha */
   height: 48px;
-  /* altura da bolinha */
   border-radius: 50%;
-  /* círculo */
   display: flex;
-  /* para centralizar a seta */
   justify-content: center;
-  /* centraliza na horizontal */
   align-items: center;
-  /* centraliza na vertical */
   cursor: pointer;
-  /* mãozinha */
   transition: 0.3s;
-  /* animação suave */
   padding: 0;
-  /* sem espaço interno extra */
 }
 
-/* Bolinha ao passar o mouse */
 .barra-busca button:hover {
   background-color: var(--verde-principal);
-  /* escurece */
 }
-
 
 /* =================================================================
    LISTA DE BAIRROS PERSONALIZADA (lista arredondada + seta que gira)
    ================================================================= */
 
-/* Caixa que envolve a barra e a lista */
 .seletor-bairro {
   position: relative;
-  /* serve de referência para a lista ficar logo embaixo da barra */
   z-index: 30;
-  /* fica acima dos filtros quando a lista abre */
 }
 
-/* A barra inteira vira clicável */
 .barra-busca {
   cursor: pointer;
-  /* mãozinha ao passar o mouse */
 }
 
-/* Select de verdade: continua existindo, mas escondido */
 .barra-busca .select-escondido {
   position: absolute;
-  /* tira do fluxo da barra */
   width: 1px;
-  /* tamanho mínimo */
   height: 1px;
-  /* tamanho mínimo */
   padding: 0;
-  /* sem espaço interno */
   opacity: 0;
-  /* invisível */
   pointer-events: none;
-  /* não recebe cliques */
 }
 
-/* Texto que aparece dentro da barra */
 .barra-texto {
   flex: 1;
-  /* ocupa todo o espaço livre da barra */
   padding: 15px 10px;
-  /* espaço interno */
   font-size: 1rem;
-  /* tamanho da letra */
   font-family: var(--fonte-principal);
-  /* mesma fonte do site */
   color: var(--texto-escuro);
-  /* cor do bairro escolhido */
   user-select: none;
-  /* não deixa selecionar o texto ao clicar */
 }
 
-/* Texto cinza quando ainda não escolheu nenhum bairro */
 .barra-texto.vazio {
   color: #5f6b62;
-  /* cinza esverdeado (placeholder) */
 }
 
-/* A setinha dentro da bolinha verde */
 .barra-busca button svg {
   transition: transform 0.3s ease;
-  /* o giro acontece devagar e suave */
 }
 
-/* Seta gira meia volta quando a lista está aberta */
 .seletor-bairro.aberto .barra-busca button svg {
   transform: rotate(180deg);
-  /* vira a seta para cima */
 }
 
-/* A lista de bairros (fechada por padrão) */
 .lista-bairros {
   position: absolute;
-  /* flutua em cima do conteúdo, sem empurrar nada */
   top: calc(100% + 8px);
-  /* logo embaixo da barra, com 8px de espaço */
   left: 0;
-  /* começa na borda esquerda da barra */
   right: 0;
-  /* termina na borda direita da barra */
   background-color: #ffffff;
-  /* fundo branco */
   border: 1px solid var(--verde-claro);
-  /* borda verde clara, igual à da barra */
   border-radius: 24px;
-  /* cantos arredondados */
   padding: 8px;
-  /* espaço entre a borda e os itens */
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-  /* sombra suave embaixo */
   max-height: 320px;
-  /* se tiver muitos bairros, ganha rolagem */
   overflow-y: auto;
-  /* rolagem vertical só quando precisa */
   opacity: 0;
-  /* começa invisível */
   visibility: hidden;
-  /* e não recebe cliques enquanto fechada */
   transform: translateY(-8px);
-  /* começa 8px mais pra cima */
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
-  /* ao fechar: some suavemente e só depois fica "escondida" de vez */
 }
 
-/* Lista aberta */
 .seletor-bairro.aberto .lista-bairros {
   opacity: 1;
-  /* fica visível */
   visibility: visible;
-  /* volta a receber cliques */
   transform: translateY(0);
-  /* desce até a posição final */
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
-  /* ao abrir: fica clicável na hora (sem esperar a animação) */
 }
 
-/* Cada bairro da lista */
 .lista-bairros li {
   padding: 12px 20px;
-  /* espaço interno de cada item */
   border-radius: 16px;
-  /* cantos arredondados no item */
   font-size: 1rem;
-  /* tamanho da letra */
   color: var(--texto-escuro);
-  /* cor do texto */
   cursor: pointer;
-  /* mãozinha */
   transition: background-color 0.2s;
-  /* troca de cor suave */
 }
 
-/* Item com o mouse em cima ou selecionado pelo teclado */
 .lista-bairros li:hover,
 .lista-bairros li:focus {
   background-color: #dfebe1;
-  /* verde bem clarinho */
   outline: none;
-  /* o fundo já mostra onde está */
 }
 
-/* Item que está escolhido agora */
 .lista-bairros li.selecionado {
   background-color: var(--verde-principal);
-  /* verde médio */
   color: #ffffff;
-  /* texto branco */
   font-weight: 600;
-  /* um pouco mais grosso */
 }
 
-/* Caixa dos filtros de material */
 .filtros {
   display: flex;
-  /* organiza os botões */
   flex-wrap: wrap;
-  /* se faltar espaço, quebra a linha */
   align-items: center;
-  /* alinha no meio */
   gap: 12px;
-  /* espaço entre os botões */
   margin-bottom: 40px;
-  /* espaço embaixo */
   padding: 20px 20px 24px;
-  /* espaço interno */
   border: 0.5px solid var(--verde-claro);
-  /* borda fininha verde */
   border-radius: 30px;
-  /* cantos arredondados */
 }
 
-/* Texto "Filtrar por material" */
 .filtros span {
   width: 100%;
-  /* ocupa a linha toda, então os botões ficam abaixo */
   margin-bottom: 8px;
-  /* espaço entre o texto e os botões */
   font-size: 1rem;
-  /* tamanho da letra */
   color: var(--texto-escuro);
-  /* cor do texto */
 }
 
-/* Cada botão de filtro (Plástico, Papel...) */
 .filtro {
   background-color: #dfe9d3;
-  /* fundo verde bem claro */
   border: none;
-  /* sem borda */
   padding: 8px 20px;
-  /* espaço interno */
   border-radius: 20px;
-  /* pílula */
   cursor: pointer;
-  /* mãozinha */
   font-family: var(--fonte-principal);
-  /* botão não herda a fonte sozinho, então forçamos */
   font-size: 0.95rem;
-  /* tamanho da letra */
   color: #1a1a1a;
-  /* quase preto */
   transition: 0.3s;
-  /* animação suave */
 }
 
-/* Filtro selecionado */
 .filtro.ativo {
   background-color: var(--verde-principal);
-  /* fundo verde */
   color: #fff;
-  /* texto branco */
 }
 
-/* Filtro ao passar o mouse (só se não estiver selecionado) */
 .filtro:hover:not(.ativo) {
   background-color: var(--verde-fundo-suave);
-  /* verde suave (agora a variável existe) */
-}
-  /* Aviso "esse bairro não tem ponto que receba esse material" */
-#aviso-coleta {
-  margin-bottom: 40px;              /* espaço antes do mapa */
-  padding: 14px 20px;               /* espaço interno */
-  background-color: #fff8d6;        /* fundo amarelo bem claro */
-  border: 1px solid #e6d36b;        /* borda amarela */
-  border-radius: 15px;              /* cantos arredondados */
-  font-size: 1rem;                  /* tamanho da letra */
-  color: #5c4a00;                   /* marrom escuro, fácil de ler no amarelo */
 }
 
-/* Animação do aviso: sobe e aparece suavemente (o JS coloca essa classe) */
+#aviso-coleta {
+  margin-bottom: 40px;
+  padding: 14px 20px;
+  background-color: #fff8d6;
+  border: 1px solid #e6d36b;
+  border-radius: 15px;
+  font-size: 1rem;
+  color: #5c4a00;
+}
+
 #aviso-coleta.animar-aviso {
   animation: subirFluido 0.5s ease-out forwards;
-  /* usa a mesma animação do mapa, que está lá embaixo na seção 10 */
 }
 
-
-/* Área do mapa: card de informações + mapa */
 .mapa-container {
   display: none;
   grid-template-columns: 1fr 2fr;
-  /* coluna esquerda = 1 parte, mapa = 2 partes */
   gap: 20px;
-  /* espaço entre elas */
   height: 400px;
-  /* altura fixa */
 }
 
-/* Coluna da esquerda com os cards de informação */
 .info-ponto {
   display: flex;
-  /* organiza os cards */
   flex-direction: column;
-  /* um embaixo do outro */
   gap: 15px;
-  /* espaço entre eles */
 }
 
-/* Card de informação (responsável / contato) */
 .card-info {
   background-color: var(--texto-claro);
-  /* fundo branco */
   border: 1px solid var(--verde-claro);
-  /* borda verde clara */
   border-radius: 15px;
-  /* cantos arredondados */
   padding: 20px;
-  /* espaço interno */
     flex: 1;
-  /* cada card cresce e divide a altura da coluna igualmente */
   display: flex;
-  /* organiza o conteúdo do card */
   flex-direction: column;
-  /* título em cima, texto embaixo */
   justify-content: center;
-  /* centraliza o conteúdo na vertical dentro do card */
 }
 
-/* Título pequeno do card de informação */
 .card-info h4 {
   font-size: 0.9rem;
-  /* tamanho pequeno */
   color: var(--texto-cinza);
-  /* cinza */
   font-weight: 400;
-  /* peso normal */
   margin-bottom: 5px;
-  /* espaço embaixo */
 }
 
-/* Texto do card de informação */
 .card-info p {
   font-size: 1rem;
-  /* tamanho */
   color: var(--texto-escuro);
-  /* cor do texto */
 }
 
-/* Caixa do mapa */
 .mapa {
   border-radius: 15px;
-  /* cantos arredondados */
   overflow: hidden;
-  /* corta o mapa nos cantos arredondados */
   border: 1px solid var(--verde-claro);
-  /* borda verde clara */
 }
 
 /* =================================================================
    6. SOBRE NÓS
    ================================================================= */
 
-/* A seção inteira */
 .sobre-nos {
   padding: 60px 5%;
-  /* 60px em cima/embaixo, 5% nas laterais */
   display: flex;
-  /* texto e imagem lado a lado */
   align-items: center;
-  /* alinha no meio */
   gap: 50px;
-  /* espaço entre texto e imagem */
   background-color: var(--texto-claro);
-  /* fundo branco */
 }
 
-/* Lado do texto */
 .texto-sobre {
   flex: 1;
-  /* ocupa metade do espaço */
 }
 
-/* Título */
 .texto-sobre h2 {
   font-size: 2.5rem;
-  /* tamanho */
    color: #1f2d24;
-  /* verde escuro */
    margin-bottom: 32px;
-  /* espaço embaixo */
 }
 
-/* Parágrafos */
 .texto-sobre p {
     color: #323c34;
-  /* verde acinzentado escuro, mais fácil de ler que o cinza */
   margin-bottom: 36px;
-  /* espaço entre o parágrafo e os destaques */
   font-size: 1.125rem;
-  /* 18px */
   line-height: 1.5;
-  /* espaço entre as linhas */
 }
 
-/* Lista dos 3 destaques (Pesquisa, Extensão, Laranjal) */
 .destaques-sobre {
   display: flex;
-  /* organiza os destaques */
   flex-direction: column;
-  /* um embaixo do outro */
   gap: 20px;
-  /* espaço entre os destaques */
 }
 
-/* Cada destaque: círculo do ícone de um lado, texto do outro */
 .destaques-sobre li {
   display: flex;
-  /* ícone e texto lado a lado */
   align-items: center;
-  /* alinha no meio da altura */
   gap: 16px;
-  /* espaço entre o ícone e o texto */
 }
 
-/* Círculo claro atrás do ícone */
 .destaque-icone {
   width: 48px;
-  /* largura do círculo */
   height: 48px;
-  /* altura igual = círculo */
   border-radius: 50%;
-  /* círculo perfeito */
   background-color: #dfebe1;
-  /* verde bem clarinho */
   display: flex;
-  /* para centralizar o ícone */
   justify-content: center;
-  /* centraliza na horizontal */
   align-items: center;
-  /* centraliza na vertical */
   flex-shrink: 0;
-  /* impede o círculo de amassar */
 }
 
-/* O ícone dentro do círculo */
 .destaque-icone svg {
   width: 24px;
-  /* largura do ícone */
   height: 24px;
-  /* altura do ícone */
   fill: none;
-  /* sem preenchimento, só o traço */
   stroke: #1f2d24;
-  /* cor do traço: verde quase preto */
   stroke-width: 2;
-  /* espessura do traço */
   stroke-linecap: round;
-  /* pontas do traço arredondadas */
   stroke-linejoin: round;
-  /* cantos do traço arredondados */
 }
 
-/* Título do destaque (Pesquisa, Extensão...) */
 .destaque-texto strong {
   display: block;
-  /* ocupa a linha de cima */
   font-size: 1.125rem;
-  /* 18px */
   font-weight: 500;
-  /* medium */
   color: #1f2d24;
-  /* verde quase preto */
 }
 
-/* Frase embaixo do título */
 .destaque-texto span {
   display: block;
-  /* ocupa a linha de baixo */
   font-size: 0.875rem;
-  /* 14px */
   color: #323c34;
-  /* verde acinzentado escuro */
 }
 
-/* Linha "Orientação: ..." */
 .orientador {
   font-size: 0.85rem;
-  /* pequena */
   font-style: italic;
-  /* itálico */  
   margin-top: 40px;
-  /* espaço entre os destaques e a linha da orientação */
 }
 
 .imagem-sobre {
   flex: 1.5;
   display: flex;
   justify-content: center;
-  /* Centraliza a imagem no espaço dela */
   align-items: center;
   position: relative;
-  /* Útil para caso você queira colocar as folhas por trás depois */
 }
 
-/* A foto da equipe */
 .imagem-sobre img {
   width: 100%;
    display: block;
   height: auto;
-  
-
   filter: drop-shadow(0px 20px 30px rgba(30, 79, 50, 0.2));
 }
 
@@ -1072,179 +677,103 @@ section[id] {
    ROSTOS DA EQUIPE: nome e função aparecem ao passar o mouse
    ================================================================= */
 
-/* Caixa do tamanho da foto: serve de referência pros rostos */
 .foto-equipe {
   position: relative;
-  /* os rostos clicáveis se posicionam dentro dela */
   width: 90%;
-  /* mesmo tamanho que a foto tinha antes */
 }
 
-/* Área invisível em cima de cada rosto */
 .pessoa {
   position: absolute;
-  /* fica solta em cima da foto (left e top vêm do HTML) */
   width: 11%;
-  /* largura da área do rosto (em % da foto) */
   aspect-ratio: 1 / 1;
-  /* altura igual à largura = círculo */
   transform: translate(-50%, -50%);
-  /* centraliza a área no ponto left/top */
   border: 0;
-  /* sem borda de botão */
   padding: 0;
-  /* sem espaço interno */
   font-family: inherit;
-  /* usa a mesma fonte do site (botão não herda sozinho) */
   border-radius: 50%;
-  /* formato de círculo */
   background: transparent;
-  /* invisível */
   cursor: pointer;
-  /* mãozinha ao passar o mouse */
   z-index: 2;
-  /* fica acima da foto */
   transition: box-shadow 0.25s ease;
-  /* o anel aparece suavemente */
 }
 
-/* Rosto em destaque (sem círculo, só aparece a etiqueta) */
 .pessoa:hover,
 .pessoa:focus {
   outline: none;
-  /* sem contorno do navegador */
   z-index: 10;
 }
 
-/* Etiqueta com nome e função (escondida por padrão) */
 .pessoa-etiqueta {
   position: absolute;
-  /* flutua embaixo do rosto */
   top: calc(100% + 12px);
-  /* 12px abaixo do rosto */
   left: 50%;
-  /* começa no meio do rosto... */
   transform: translate(-50%, -6px);
-  /* ...centraliza e deixa 6px mais pra cima (de onde ela desce) */
   display: flex;
-  /* nome em cima, função embaixo */
   flex-direction: column;
-  /* um embaixo do outro */
   gap: 2px;
-  /* espaço entre nome e função */
   padding: 10px 18px;
-  /* espaço interno da etiqueta */
   background-color: #ffffff;
-  /* fundo branco */
   border-radius: 14px;
-  /* cantos arredondados */
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
-  /* sombra suave */
   white-space: nowrap;
-  /* o nome não quebra em duas linhas */
   text-align: center;
-  /* texto centralizado */
   opacity: 0;
-  /* começa invisível */
   visibility: hidden;
-  /* e não atrapalha cliques */
   pointer-events: none;
-  /* o mouse atravessa a etiqueta */
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
-  /* ao sumir: some suave e depois esconde de vez */
 }
 
-/* Setinha da etiqueta apontando pro rosto */
 .pessoa-etiqueta::before {
   content: "";
-  /* é só um desenho, sem texto */
   position: absolute;
-  /* fica no topo da etiqueta */
   top: -6px;
-  /* metade pra fora da etiqueta */
   left: 50%;
-  /* no meio */
   width: 12px;
-  /* largura do quadradinho */
   height: 12px;
-  /* altura do quadradinho */
   background-color: #ffffff;
-  /* mesma cor da etiqueta */
   transform: translateX(-50%) rotate(45deg);
-  /* centraliza e gira 45° = vira uma setinha */
   border-radius: 2px;
-  /* ponta levemente arredondada */
 }
 
-
-/* Folhinha no canto da etiqueta */
 .pessoa-etiqueta::after {
   content: "";
-  /* é só um desenho, sem texto */
   position: absolute;
-  /* fica presa na etiqueta */
   top: -18px;
-  /* sobe 18px pra fora da etiqueta */
   right: -12px;
-  /* sai 12px pra fora do canto direito */
   width: 26px;
-  /* largura da folha */
   height: 40px;
-  /* altura da folha */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200'%3E%3Cpath d='M50 200 C 2 152, 4 52, 72 0 C 104 62, 100 152, 50 200 Z' fill='%233f7f3b'/%3E%3C/svg%3E");
-  /* desenho da folha verde (já está dentro do código, não precisa de arquivo) */
   background-size: contain;
-  /* a folha cabe inteira na caixinha dela */
   background-repeat: no-repeat;
-  /* não repete o desenho */
   transform-origin: 50% 100%;
-  /* a folha gira a partir da base, como se brotasse */
   transform: rotate(0deg) scale(0.4);
-  /* começa pequenininha e reta */
   transition: transform 0.4s ease 0.1s;
-  /* cresce e gira devagar, um pouquinho depois da etiqueta aparecer */
 }
 
-/* Folhinha brota quando a etiqueta aparece */
 .pessoa:hover .pessoa-etiqueta::after,
 .pessoa:focus .pessoa-etiqueta::after {
   transform: rotate(30deg) scale(1);
-  /* cresce até o tamanho normal e inclina 30° */
 }
 
-/* Etiqueta aparece quando passa o mouse (ou foca com Tab / toque) */
 .pessoa:hover .pessoa-etiqueta,
 .pessoa:focus .pessoa-etiqueta {
   opacity: 1;
-  /* fica visível */
   visibility: visible;
-  /* e volta a existir */
   transform: translate(-50%, 0);
-  /* desce até a posição final */
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
-  /* ao aparecer: sem atraso */
 }
 
-/* Nome da pessoa */
 .pessoa-etiqueta strong {
   font-size: 0.95rem;
-  /* 15px */
   font-weight: 600;
-  /* semibold */
   color: #1f2d24;
-  /* verde quase preto */
 }
 
-/* Função da pessoa no projeto */
 .pessoa-papel {
   font-size: 0.8rem;
-  /* 13px */
   font-weight: 500;
-  /* medium */
   color: #3e7d4f;
-  /* verde médio */
 }
-
 
 /* =================================================================
    7. CONTATO E FORMULÁRIO
@@ -1255,21 +784,13 @@ section[id] {
    ----------------------------------------------------------------- */
 .contato {
   position: relative;
-  /* permite posicionar as folhas decorativas dentro da seção */
   overflow: hidden;
-  /* esconde a parte da folha que passar da seção */
   padding: 64px 5%;
-  /* 64px em cima/embaixo, 5% nas laterais (igual ao Figma) */
   background-color: #1e4f32;
-  /* verde escuro exato do Figma */
   color: #fff;
-  /* texto branco por padrão */
   display: flex;
-  /* texto (esquerda) e formulário (direita) lado a lado */
   align-items: center;
-  /* alinha os dois lados no meio da altura */
   gap: 60px;
-  /* espaço entre o lado esquerdo e o formulário */
 }
 
 /* -----------------------------------------------------------------
@@ -1279,534 +800,329 @@ section[id] {
 .contato::before,
 .contato::after {
   content: "";
-  /* obrigatório para o ::before e o ::after aparecerem */
   position: absolute;
-  /* solta do fluxo e posiciona em relação à seção */
-  background-image: url("../assets/imagens/icons/icone-leque-folhas\ 1.svg");
-  /* imagem exportada do Figma */
-  background-size: cover;
-  /* a imagem preenche toda a área */
+  background-image: url("../assets/imagens/icons/icone-leque-folhas.svg");
+  background-size: contain;
   background-repeat: no-repeat;
-  /* não repete a imagem */
   pointer-events: none;
-  /* a folha não bloqueia cliques nos elementos de cima */
 }
 
-/* Folha de baixo, no canto esquerdo */
 .contato::before {
   width: 533px;
-  /* largura (medida do Figma) */
   height: 504px;
-  /* altura (medida do Figma) */
   left: 0;
-  /* encostada na esquerda */
   bottom: 0;
-  /* encostada embaixo */
   opacity: 0.4;
-  /* 40% visível, mais transparente */
 }
 
-/* Folha de cima, no canto direito */
 .contato::after {
+  display: block;
   width: 480px;
-  /* largura (medida do Figma) */
   height: 540px;
-  /* altura (medida do Figma) */
   right: 0;
-  /* encostada na direita */
   top: 0;
-  /* encostada em cima */
 }
 
-/* Faz o conteúdo ficar NA FRENTE das folhas */
 .info-contato,
 .formulario {
   position: relative;
-  /* necessário para o z-index funcionar */
   z-index: 1;
-  /* 1 = acima das folhas */
 }
 
 /* =================================================================
    LADO ESQUERDO (título, texto e contatos)
    ================================================================= */
 
-/* Coluna do texto */
 .info-contato {
   flex: 1;
-  /* ocupa metade do espaço disponível */
 }
 
-/* Etiqueta "CONTATO": branca, com linha verde-clara embaixo */
 .info-contato .tag-secao {
   color: #fff;
-  /* texto branco (o fundo aqui é escuro) */
   min-width: 165px;
-  /* a linha embaixo tem 165px, como no Figma */
   border-bottom: 2px solid #a0bf6f;
-  /* linha verde-clara */
 }
 
-/* Título "Vamos conversar?" */
 .info-contato h2 {
   font-size: 2.5rem;
-  /* 40px, igual ao Figma */
   font-weight: 700;
-  /* negrito */
   margin-bottom: 20px;
-  /* espaço embaixo */
 }
 
-/* Parágrafo "Dúvida, sugestão..." */
 .info-contato p {
   font-size: 1.25rem;
-  /* 20px, igual ao Figma */
   max-width: 524px;
-  /* limita a largura do texto */
   margin-bottom: 40px;
-  /* espaço antes da lista de contatos */
 }
 
-/* Cada contato (Instagram, e-mail, local): círculo de um lado, texto do outro */
 .lista-contatos li {
   display: flex;
-  /* círculo e texto lado a lado */
   align-items: center;
-  /* alinha no meio */
   gap: 14px;
-  /* espaço entre o círculo e o texto */
   margin-bottom: 25px;
-  /* espaço entre um contato e outro */
 }
 
-/* O círculo verde que fica atrás do ícone */
 .lista-contatos .icone-contato {
   background-color: var(--verde-principal);
-  /* fundo verde médio */
   width: 66px;
-  /* largura (medida do Figma) */
   height: 66px;
-  /* altura (igual = círculo) */
   border-radius: 50%;
-  /* círculo perfeito */
   display: flex;
-  /* para centralizar o ícone */
   justify-content: center;
-  /* centraliza na horizontal */
   align-items: center;
-  /* centraliza na vertical */
   flex-shrink: 0;
-  /* impede o círculo de amassar */
 }
 
-/* O ícone dentro do círculo */
 .lista-contatos .icone-contato img {
   width: 30px;
-  /* largura do ícone */
   height: 30px;
-  /* altura do ícone */
 }
 
-/* Texto pequeno de cima (Instagram, E-mail, Onde atuamos) */
 .lista-contatos small {
   display: block;
-  /* ocupa uma linha só dele (fica em cima) */
   font-size: 1rem;
-  /* 16px */
    color: #d3e6b8;
-  /* verde-claro do Figma */
 }
 
-/* Texto de baixo (o valor: @proj.rotaverde, e-mail, endereço) */
 .lista-contatos strong {
   display: block;
-  /* ocupa a linha de baixo */
   font-size: 1rem;
-  /* 16px */
   font-weight: 600;
-  /* semi-negrito */
   color: #fff;
-  /* branco */
 }
 
 /* =================================================================
    LADO DIREITO (cartão branco do formulário)
    ================================================================= */
 
-/* O cartão branco arredondado */
 .formulario {
   flex: 1;
-  /* ocupa metade do espaço */
   max-width: none;
-  /* cresce com a tela */
   background-color: #fff;
-  /* fundo branco */
   padding: 24px;
-  /* espaço interno */
   border-radius: 30px;
-  /* cantos bem arredondados */
   color: #1e1e1e;
-  /* texto quase preto (o fundo aqui é branco) */
 }
 
-/* Faz Nome e E-mail ficarem lado a lado */
 .linha-campos {
   display: grid;
-  /* usa grade */
   grid-template-columns: 1fr 1fr;
-  /* duas colunas iguais */
   gap: 24px;
-  /* espaço entre elas */
 }
 
-/* Cada bloco "rótulo + campo" */
 .input-group {
   margin-bottom: 20px;
-  /* espaço entre os blocos */
 }
 
-/* Rótulos grandes: Nome, E-mail, Assunto, Mensagem
-   (o ">" pega só o label direto, sem afetar as pílulas) */
 .input-group>label {
   display: block;
-  /* o rótulo fica numa linha só dele */
   margin-bottom: 10px;
-  /* espaço entre rótulo e campo */
   font-size: 1.5rem;
-  /* 24px, igual ao Figma */
   font-weight: 500;
-  /* medium */
 }
 
-/* Campos de digitar (nome, e-mail e mensagem) */
 .input-group input[type="text"],
 .input-group input[type="email"],
 .input-group textarea {
   width: 100%;
-  /* ocupa toda a largura disponível */
   padding: 12px 16px;
-  /* espaço interno */
   border: 1px solid #d9d9d9;
-  /* borda cinza fininha, como no Figma */
   background-color: #e9eada;
-  /* fundo bege-esverdeado do Figma */
   font-family: var(--fonte-principal);
-  /* campos não herdam a fonte sozinhos, então forçamos */
   font-size: 1.25rem;
-  /* 20px, igual ao Figma */
   font-weight: 200;
-  /* extra-light, igual ao Figma */
   outline: none;
-  /* tira o contorno azul ao clicar */
 }
 
-/* Altura e curva dos campos de uma linha (Nome e E-mail) */
 .input-group input[type="text"],
 .input-group input[type="email"] {
   height: 53px;
-  /* altura do Figma */
   border-radius: 15px;
-  /* cantos arredondados do Figma */
 }
 
-/* Caixa de mensagem */
 .input-group textarea {
   min-height: 195px;
-  /* altura mínima do Figma */
   border-radius: 30px;
-  /* cantos bem arredondados do Figma */
   resize: vertical;
-  /* o usuário só pode esticar para baixo */
 }
 
 /* =================================================================
    ASSUNTO EM "PÍLULAS"
    ================================================================= */
 
-/* Container dos três botões */
 .radios {
   display: flex;
-  /* botões lado a lado */
   flex-wrap: wrap;
-  /* se faltar espaço, quebra a linha */
   gap: 12px;
-  /* espaço entre as pílulas */
     position: relative;
-  /* serve de referência pro radio escondido */
-  
 }
 .radios input[type="radio"] {
   position: absolute;
-  /* tira o radio do fluxo da página, mas ele continua existindo pro teclado */
   opacity: 0;
-  /* fica invisível (a pílula do label é quem aparece) */
   width: 0;
-  /* sem largura */
   height: 0;
-  /* sem altura, então não ocupa espaço */
 }
 
-/* O label vira a pílula clicável */
 .input-group .radios label {
   margin: 0;
-  /* tira a margem herdada dos outros rótulos */
   padding: 8px 20px;
-  /* espaço interno nas laterais */
   height: auto;
-  /* altura do Figma */
   display: flex;
-  /* para centralizar o texto na vertical */
   align-items: center;
-  /* centraliza o texto */
   background: #fff;
-  /* fundo branco (não selecionada) */
   border: 0.5px solid #1e4f32;
-  /* borda fininha verde */
   border-radius: 30px;
-  /* formato de pílula */
   font-size: 1rem;
-  /* 16px */
   font-weight: 400;
-  /* peso normal */
   cursor: pointer;
-  /* mãozinha */
   transition: 0.3s;
-  /* animação suave na troca de cor */
-   min-height: 40px; /* Garante que as pílulas menores continuem do mesmo tamanho */
+   min-height: 40px;
 }
 
-/* Pílula selecionada: o "+" significa "o label logo depois do radio marcado" */
 .radios input[type="radio"]:checked+label {
   background-color: #1e4f32;
-  /* fundo verde escuro */
   color: #fff;
-  /* texto branco */
   font-weight: 600;
-  /* semi-negrito */
 }
 
 /* =================================================================
    BOTÃO ENVIAR
    ================================================================= */
 
-/* O botão "Enviar Mensagem" */
 .btn-enviar {
   display: block;
-  /* vira bloco para poder usar margin auto */
   margin-left: auto;
-  /* empurra o botão para a direita */
   width: 310px;
-  /* largura do Figma */
   height: 64px;
-  /* altura do Figma */
   background-color: #1e4f32;
-  /* fundo verde escuro */
   color: #fff;
-  /* texto branco */
   border: none;
-  /* sem borda */
   border-radius: 30px;
-  /* pílula */
   font-family: var(--fonte-principal);
-  /* botão não herda a fonte sozinho, então forçamos */
   font-size: 1.5rem;
-  /* 24px, igual ao Figma */
   font-weight: 500;
-  /* medium */
   cursor: pointer;
-  /* mãozinha */
   transition: 0.3s;
-  /* animação suave */
 }
 
-/* Botão ao passar o mouse */
 .btn-enviar:hover {
   background-color: #143622;
-  /* escurece um pouco */
 }
 
 /* =================================================================
    8. FOOTER (Rodapé)
    ================================================================= */
 
-/* O rodapé inteiro */
 .footer {
   background-color: #323d35;
-  /* cinza-esverdeado escuro (aproximado do Figma) */
   color: #e8f0e3;
-  /* texto branco-esverdeado */
   padding: 64px 5% 31px;
-  /* 64px em cima, 5% nas laterais, 31px embaixo (medidas do Figma) */
 }
 
-/* Linha com as 3 colunas */
 .footer-conteudo {
   display: grid;
-  /* usa grade */
   grid-template-columns: 1.2fr 1fr 1fr;
-  /* coluna da marca um pouco maior que as outras */
   gap: 40px;
-  /* espaço entre as colunas */
   padding-bottom: 80px;
-  /* espaço entre as colunas e a linha divisória */
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  /* linha fina divisória */
 }
 
 /* ---------- COLUNA 1: MARCA ---------- */
 
-/* Ícone da folha branca */
 .footer-logo {
   display: block;
-  /* para a margem funcionar */
   width: 51px;
-  /* largura (medida do Figma) */
   height: auto;
-  /* altura proporcional */
   margin-bottom: 4px;
-  /* espaço antes do nome */
 }
 
-/* Nome "Rota Verde" em duas linhas */
 .footer-nome {
   font-size: 1.5rem;
-  /* 24px */
   font-weight: 800;
-  /* extra-bold */
   line-height: 1.2;
-  /* espaço entre as duas linhas */
   color: #fff;
-  /* branco */
   margin-bottom: 10px;
-  /* espaço antes do lema */
 }
 
-/* Frase "Pequenas escolhas, grandes impactos" */
 .footer-lema {
   font-size: 1rem;
-  /* 16px */
   color: #a2bf6e;
-  /* verde-claro */
   margin-bottom: 21px;
-  /* espaço antes do @ */
 }
 
-/* O @ do Instagram */
 .footer-social {
   font-size: 1rem;
-  /* 16px */
   font-weight: 600;
-  /* semi-negrito */
   color: #fff;
-  /* branco */
 }
 
 /* ---------- COLUNAS 2 e 3: TÍTULOS ---------- */
 
-/* Títulos pequenos (LINKS ÚTEIS e REALIZAÇÃO) */
 .footer-col h4 {
   font-size: 0.875rem;
-  /* 14px */
   font-weight: 600;
-  /* semi-negrito */
   letter-spacing: 1.12px;
-  /* letras mais espaçadas, como no Figma */
   color: #a2bf6e;
-  /* verde-claro */
   margin-bottom: 20px;
-  /* espaço antes do conteúdo */
 }
 
 /* ---------- COLUNA 2: LINKS ---------- */
 
-/* Cada item da lista */
 .footer-col ul li {
   margin-bottom: 12px;
-  /* espaço entre os links */
 }
 
-/* Cada link */
 .footer-col ul a {
   font-size: 1.125rem;
-  /* 18px */
   color: #e8f0e3;
-  /* branco-esverdeado */
   transition: 0.3s;
-  /* troca de cor suave */
 }
 
-/* Link ao passar o mouse */
 .footer-col ul a:hover {
   color: #a2bf6e;
-  /* fica verde-claro */
 }
 
 /* ---------- COLUNA 3: REALIZAÇÃO ---------- */
 
-/* Logo da Univiçosa (a imagem já vem com o fundo branco arredondado) */
 .footer-logo-univicosa {
   display: block;
-  /* para a margem funcionar */
   width: 150px;
-  /* largura (medida do Figma) */
   height: auto;
-  /* altura proporcional, sem distorcer */
   margin-bottom: 20px;
-  /* espaço antes do texto */
-
-
-
 }
 
-/* Textos "Engenharia de Computação" e "Sustentabilidade Aplicada" */
 .footer-col:last-child p {
   font-size: 1.125rem;
-  /* 18px */
   color: #e8f0e3;
-  /* branco-esverdeado */
   margin-bottom: 10px;
-  /* espaço entre as duas linhas */
 }
 
 /* ---------- LINHA FINAL ---------- */
 
-/* Direitos autorais (esquerda) e crédito (direita) */
 .footer-bottom {
   display: flex;
-  /* os dois textos lado a lado */
   justify-content: space-between;
-  /* um na esquerda, outro na direita */
   padding-top: 26px;
-  /* espaço depois da linha divisória */
   font-size: 1rem;
-  /* 16px */
   color: #cfdcbf;
-  /* verde bem claro */
 }
 
 /* =================================================================
    FOCO (contorno que aparece quando se navega pelo teclado)
    ================================================================= */
 
-/* Barra de busca: ganha borda e brilho verde quando o select está selecionado */
 .barra-busca:focus-within {
   border-color: var(--verde-principal);
-  /* borda fica verde média */
   box-shadow: 0 0 0 3px rgba(74, 139, 82, 0.25);
-  /* anel verde suave em volta da barra */
 }
 
-/* Campos do formulário quando você clica ou chega com Tab */
 .input-group input[type="text"]:focus,
 .input-group input[type="email"]:focus,
 .input-group textarea:focus {
   border-color: #1e4f32;
-  /* borda verde escura */
   box-shadow: 0 0 0 3px rgba(30, 79, 50, 0.25);
-  /* anel verde suave em volta do campo */
 }
 
-/* Botões e pílulas quando você chega neles com a tecla Tab */
 .filtro:focus-visible,
 .barra-busca button:focus-visible,
 .btn-enviar:focus-visible,
@@ -1815,124 +1131,160 @@ section[id] {
 .btn-ajuda:focus-visible,
 .radios input[type="radio"]:focus-visible+label {
   outline: 3px solid var(--verde-principal);
-  /* contorno verde grosso e bem visível */
   outline-offset: 3px;
-  /* afasta o contorno 3px do botão */
 }
 
 /* =================================================================
    9. RESPONSIVIDADE (Para celular)
    ================================================================= */
 
-/* Tudo aqui dentro só vale em telas de até 768px de largura */
 @media (max-width: 768px) {
-
-  /* Cabeçalho fixo e compacto no celular */
-  .header {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 8px 4%;
-  }
-
-  .navbar {
-    order: 3;
-    width: 100%;
-    margin: 4px 0 0;
-    overflow-x: auto;
-  }
-
-  .navbar ul {
-    gap: 16px;
-  }
-
-  .navbar a {
-    font-size: 14px;
-    white-space: nowrap;
-  }
-
-  .btn-contato {
-    padding: 6px 14px;
-    font-size: 14px;
-  }
-
-  section[id] {
-    scroll-margin-top: 95px;
-  }
-
-  /* Título do hero menor */
-  .hero h1 {
-    font-size: 2.5rem;
-    /* menor para caber na tela */
-  }
-
-  /* Empilha as seções que estavam lado a lado */
-  .mapa-container,
-  .sobre-nos,
-  .contato {
-    grid-template-columns: 1fr;
-    /* uma coluna só (para as seções em grade) */
-    flex-direction: column;
-    /* uma embaixo da outra (para as seções em flex) */
-  }
-
-  /* Alerta empilhado */
-  .alerta-eletronico {
-    flex-direction: column;
-    /* ícone em cima, texto embaixo */
-    text-align: center;
-    /* texto centralizado */
-  }
-
-  /* Nome e E-mail um embaixo do outro */
-  .linha-campos {
-    grid-template-columns: 1fr;
-    /* uma coluna só */
-  }
-
-  /* Cartão do formulário ocupa a largura toda */
-  .formulario {
-    max-width: 100%;
-    /* sem limite de largura */
-  }
-
-  /* Botão Enviar ocupa a largura toda */
-  .btn-enviar {
-    width: 100%;
-    /* largura total */
-  }
-
-  /* Rodapé em uma coluna só no celular */
-  .footer-conteudo {
-    grid-template-columns: 1fr;
-    /* uma coluna */
-  }
-
-  /* Direitos autorais um embaixo do outro */
-  .footer-bottom {
-    flex-direction: column;
-    /* empilha os dois textos */
-    gap: 8px;
-    /* espaço entre eles */
-  
-  }
-
+    .header {
+        position: sticky;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 6%;
+    }
+    .header .logo {
+        margin-right: auto;
+    }
+    .header .logo img {
+        width: 38px;
+    }
+    .logo-texto {
+        font-size: 1rem;
+    }
+    .btn-menu-mobile {
+        display: block;
+        border: none;
+        border-radius: 20px;
+        padding: 8px 16px;
+        background-color: var(--off-white);
+        color: var(--verde-escuro);
+        font-family: var(--fonte-principal);
+        font-size: 13px;
+        cursor: pointer;
+    }
+    .btn-contato {
+        display: none;
+    }
+    .navbar {
+        display: none;
+        order: 3;
+        width: 100%;
+        margin: 0;
+        overflow: visible;
+    }
+    .header.menu-aberto .navbar {
+        display: block;
+    }
+    .navbar ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 0;
+    }
+    .navbar a {
+        font-size: 14px;
+        white-space: normal;
+    }
+    section[id] {
+        scroll-margin-top: 95px;
+    }
+    .hero {
+        min-height: 70vh;
+        padding: 70px 6%;
+        background-position: center;
+        align-items: center;
+    }
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+    }
+    .hero h1 {
+        font-size: 2rem;
+        line-height: 1.15;
+        margin-bottom: 18px;
+    }
+    .hero p {
+        font-size: 17px;
+        line-height: 1.4;
+        margin-bottom: 32px;
+    }
+    .btn-primario {
+        padding: 13px 18px;
+        font-size: 0.9rem;
+    }
+    .mapa-container,
+    .sobre-nos,
+    .contato {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+    .alerta-eletronico {
+        flex-direction: column;
+        text-align: center;
+    }
+    .linha-campos {
+        grid-template-columns: 1fr;
+    }
+    .formulario {
+        max-width: 100%;
+    }
+    .btn-enviar {
+        width: 100%;
+    }
+    .footer-conteudo {
+        grid-template-columns: 1fr;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
     .mapa-container {
-    height: auto;           /* altura livre no celular */
-  }
-  .mapa {
-    height: 300px;          /* o mapa precisa de uma altura própria */
-  }
+        height: auto;
+    }
+    .mapa {
+        height: auto;
+    }
+.cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.card {
+    min-width: 0;
+}
+.contato::before,
+.contato::after {
+    max-width: 35%;
+    height: auto;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
 }
 
-
+@media (max-width: 480px) {
+    .header {
+        padding: 10px 5%;
+    }
+    .hero {
+        padding: 60px 6%;
+    }
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    .hero p {
+        font-size: 16px;
+    }
+}
 
 /* =================================================================
    10. ANIMAÇÕES
    ================================================================= */
 
-/* Animação de ENTRADA: Sobe e aparece */
 @keyframes subirFluido {
     from {
         opacity: 0;
@@ -1944,7 +1296,6 @@ section[id] {
     }
 }
 
-/* Animação de SAÍDA: Desce e desaparece (se recolhe) */
 @keyframes descerFluido {
     from {
         opacity: 1;
@@ -1956,37 +1307,30 @@ section[id] {
     }
 }
 
-/* Classes que aplicam as animações */
 .mapa-container.animar-entrada {
     animation: subirFluido 0.5s ease-out forwards;
 }
-    
-
 
 .mapa-container.animar-saida {
     animation: descerFluido 0.4s ease-in forwards;
-    pointer-events: none; /* Impede de clicar no mapa enquanto ele some */
+    pointer-events: none;
 }
 
-/* Para quem desativa animações no sistema: o mapa aparece e some sem movimento, e o card não sobe */
 @media (prefers-reduced-motion: reduce) {
     .mapa-container.animar-entrada,
     .mapa-container.animar-saida {
-        animation-duration: 0.01s;      /* praticamente instantâneo */
+        animation-duration: 0.01s;
     }
-
     .card {
-        transition: none;               /* sem transição */
+        transition: none;
     }
-
     .card:hover {
-        transform: none;                /* o card não sobe (só para quem pediu menos movimento) */
+        transform: none;
     }
 }
 
-
   .imagem-sobre img {
-    width: 100%; /* No celular, ocupa tudo */
+    width: 100%;
   }
 /* =================================================================
    11. MODAL DE AJUDA (TUTORIAL)
@@ -2059,8 +1403,8 @@ section[id] {
   cursor: pointer;
   padding: 12px 26px;
   font-family: var(--fonte-principal);
-  background-color: var(--verde-principal); /* Garante o verde */
-  color: #fff; /* Garante o texto branco */
+  background-color: var(--verde-principal);
+  color: #fff;
   font-weight: 600;
   font-size: 1.1rem;
   border-radius: 30px;
@@ -2069,4 +1413,527 @@ section[id] {
 
 .modal-ajuda-ok:hover {
   background-color: var(--verde-escuro);
+}
+
+/* =================================================================
+   REFINOS RESPONSIVOS — alinhados à referência mobile do Rota Verde
+   ================================================================= */
+
+.btn-menu-mobile {
+  display: none;
+}
+
+img,
+iframe,
+input,
+textarea,
+button {
+  max-width: 100%;
+}
+
+.linha-campos > *,
+.formulario,
+.texto-sobre,
+.imagem-sobre,
+.info-contato,
+.mapa-container,
+.footer-col {
+  min-width: 0;
+}
+
+.mapa iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .header {
+    padding-inline: 4%;
+  }
+  .navbar ul {
+    gap: clamp(14px, 2vw, 28px);
+  }
+  .navbar {
+    margin-right: 22px;
+  }
+  .navbar a,
+  .btn-contato {
+    font-size: 15px;
+  }
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .alerta-eletronico h3 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+  }
+  .alerta-eletronico p {
+    font-size: 1rem;
+  }
+  .contato {
+    gap: 32px;
+  }
+  .linha-campos {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    min-height: 58px;
+    padding: 8px 6%;
+    gap: 8px;
+  }
+  .header .logo {
+    gap: 7px;
+  }
+  .btn-menu-mobile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 15px;
+    border: 1px solid #e3eadf;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .hero {
+    min-height: min(70vh, 620px);
+    padding: clamp(56px, 12vw, 88px) 6%;
+    background-position: center;
+  }
+  .hero h1 {
+    max-width: 13ch;
+    font-size: clamp(2rem, 7vw, 3.25rem);
+    line-height: 1.08;
+  }
+  .hero p {
+    max-width: 34ch;
+    font-size: clamp(1rem, 3.8vw, 1.2rem);
+    line-height: 1.45;
+    margin-bottom: 26px;
+  }
+  .btn-primario {
+    max-width: 100%;
+    padding: 12px 17px;
+    font-size: 0.92rem;
+  }
+  .o-que-reciclar,
+  .ponto-coleta {
+    padding: 42px 6% 0;
+  }
+  .tag-secao {
+    font-size: 0.72rem;
+    margin-bottom: 9px;
+  }
+  .o-que-reciclar h2,
+  .ponto-coleta h2,
+  .texto-sobre h2,
+  .info-contato h2 {
+    font-size: clamp(1.35rem, 5.4vw, 2rem);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .card {
+    min-height: 0;
+    padding: 13px;
+    border-radius: 19px;
+  }
+  .card-icone {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 10px;
+  }
+  .card-icone img {
+    width: 23px;
+    height: 23px;
+  }
+  .card h3 {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+  .card p {
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+  .alerta-eletronico {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 20px;
+    text-align: left;
+  }
+  .icone-alerta-wrapper {
+    width: 38px;
+    height: 38px;
+  }
+  .icone-alerta-wrapper img {
+    width: 22px;
+    height: 22px;
+  }
+  .alerta-eletronico h3 {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  .alerta-eletronico p {
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+  .ponto-coleta h2 {
+    max-width: 30ch;
+  }
+  .barra-busca {
+    min-height: 48px;
+    padding: 3px 8px 3px 12px;
+    margin-bottom: 12px;
+  }
+  .barra-texto {
+    min-width: 0;
+    padding: 10px 5px;
+    font-size: 0.82rem;
+  }
+  .barra-busca button {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+  }
+  .lista-bairros li {
+    padding: 11px 13px;
+    font-size: 0.88rem;
+  }
+  .filtros {
+    gap: 8px;
+    margin-bottom: 22px;
+    padding: 13px;
+    border-radius: 20px;
+  }
+  .filtros span {
+    margin-bottom: 0;
+    font-size: 0.78rem;
+  }
+  .filtro {
+    padding: 7px 11px;
+    font-size: 0.72rem;
+  }
+  .mapa-container {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(230px, 56vw);
+    gap: 12px;
+    height: auto;
+  }
+  .info-ponto {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .card-info {
+    padding: 12px;
+    border-radius: 13px;
+  }
+  .card-info h4,
+  .card-info p {
+    font-size: 0.72rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .mapa {
+    min-height: 230px;
+  }
+  .sobre-nos {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 42px 6%;
+  }
+  .texto-sobre h2 {
+    margin-bottom: 15px;
+  }
+  .texto-sobre p {
+    margin-bottom: 20px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .destaques-sobre {
+    gap: 13px;
+  }
+  .destaques-sobre li {
+    gap: 10px;
+  }
+  .destaque-icone {
+    width: 36px;
+    height: 36px;
+  }
+  .destaque-icone svg {
+    width: 18px;
+    height: 18px;
+  }
+  .destaque-texto strong {
+    font-size: 0.82rem;
+  }
+  .destaque-texto span {
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+  .orientador {
+    margin-top: 18px;
+    font-size: 0.7rem;
+  }
+  .foto-equipe {
+    width: 100%;
+  }
+  .pessoa-etiqueta {
+    width: min(72vw, 230px);
+    white-space: normal;
+    padding: 8px 10px;
+  }
+  .pessoa-etiqueta strong {
+    font-size: 0.72rem;
+  }
+  .pessoa-papel {
+    font-size: 0.65rem;
+  }
+  .contato {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    padding: 42px 6%;
+  }
+  .info-contato .tag-secao {
+    min-width: 0;
+  }
+  .info-contato h2 {
+    margin-bottom: 10px;
+  }
+  .info-contato p {
+    max-width: 38ch;
+    margin-bottom: 18px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+  .lista-contatos li {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .lista-contatos .icone-contato {
+    width: 38px;
+    height: 38px;
+  }
+  .lista-contatos .icone-contato img {
+    width: 19px;
+    height: 19px;
+  }
+  .lista-contatos small,
+  .lista-contatos strong {
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+  .formulario {
+    width: 100%;
+    padding: 16px;
+    border-radius: 20px;
+  }
+  .linha-campos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .input-group {
+    margin-bottom: 13px;
+  }
+  .input-group > label {
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+  }
+  .input-group input[type="text"],
+  .input-group input[type="email"] {
+    height: 42px;
+  }
+  .input-group input[type="text"],
+  .input-group input[type="email"],
+  .input-group textarea {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+  }
+  .input-group textarea {
+    min-height: 115px;
+    border-radius: 16px;
+  }
+  .radios {
+    gap: 7px;
+  }
+  .input-group .radios label {
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 0.7rem;
+  }
+  .btn-enviar {
+    width: 100%;
+    height: 46px;
+    font-size: 0.88rem;
+  }
+    .contato::before {
+    width: min(260px, 65vw);
+    max-width: none;
+    height: 220px;
+    left: -110px;
+    bottom: -75px;
+    top: auto;
+    opacity: 0.45;
+  }
+    .contato::after {
+    background-image: url("../assets/imagens/icons/icone-folhas-topo.svg");
+    background-size: 100% 100%;
+    width: 40vw;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 155 / 140;
+    top: 0;
+    right: 0;
+    opacity: 1;
+  }
+  .footer {
+    padding: 34px 6% 20px;
+  }
+  .footer-conteudo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+    padding-bottom: 28px;
+  }
+  .footer-col:first-child {
+    grid-row: span 2;
+  }
+  .footer-col h4 {
+    margin-bottom: 10px;
+    font-size: 0.68rem;
+  }
+  .footer-col ul li {
+    margin-bottom: 7px;
+  }
+  .footer-col ul a,
+  .footer-col:last-child p {
+    font-size: 0.72rem;
+  }
+  .footer-logo {
+    width: 38px;
+  }
+  .footer-nome {
+    font-size: 1.1rem;
+  }
+  .footer-lema,
+  .footer-social {
+    font-size: 0.72rem;
+  }
+  .footer-logo-univicosa {
+    width: min(125px, 100%);
+    margin-bottom: 10px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 15px;
+    font-size: 0.65rem;
+    line-height: 1.45;
+  }
+  .btn-ajuda {
+    right: 14px;
+    bottom: 14px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 380px) {
+  .header {
+    padding-inline: 5%;
+  }
+  .hero h1 {
+    font-size: 1.85rem;
+  }
+  .cards-grid {
+    gap: 9px;
+  }
+  .card {
+    padding: 11px;
+  }
+  .info-ponto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footer-conteudo {
+    gap: 20px 12px;
+  }
+}
+/* Texto do logo: some suavemente ao rolar */
+.logo-texto {
+  max-width: 160px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.35s ease, opacity 0.25s ease, transform 0.35s ease;
+}
+
+.header.rolou .logo-texto {
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+/* Contato dentro do menu: só no celular */
+.navbar .item-contato-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .navbar .item-contato-mobile {
+    display: list-item;
+  }
+
+  /* Menu com animação: desce e sobe suavemente */
+  .header .navbar {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: grid-template-rows 0.35s ease, opacity 0.25s ease,
+      transform 0.35s ease, visibility 0s linear 0.35s;
+  }
+
+  .header.menu-aberto .navbar {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .header .navbar ul {
+    overflow: hidden;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .navbar li:first-child {
+    padding-top: 10px;
+  }
+
+  .navbar li:last-child {
+    padding-bottom: 10px;
+  }
+}
+
+/* Impede a etiqueta da equipe de alargar a página */
+.sobre-nos {
+  overflow-x: clip;
+}
+
+/* Tira o espaço vazio do cabeçalho quando o menu está fechado */
+@media (max-width: 768px) {
+  .header {
+    row-gap: 0;
+  }
 }
