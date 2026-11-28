@@ -63,21 +63,18 @@ O grande diferencial do site é ser desenhado especificamente para atender pesso
 
 ## 📁 6. Arquitetura do Projeto
 
-```text
 rota-verde/
 ├── assets/
-│   ├── img/         # Imagens do site (fundo, logo)
-│   └── icons/       # Ícones dos materiais recicláveis (SVG)
+│   └── imagens/
+│       ├── img/         # Imagens do site (fundo, foto da equipe)
+│       └── icons/       # Ícones, logos e favicon
 ├── css/
-│   └── style.css    # Estilos da página (identidade visual e responsividade)
+│   └── style.css        # Estilos da página (identidade visual e responsividade)
 ├── js/
-│   └── script.js    # Lógica de filtros, busca e interações
-├── php/             # Arquivos de backend (processamento de formulários)
-├── docs/            # Imagens para documentação e README
-│   └── layout-site.png
-├── index.html       # Arquivo HTML principal
-└── README.md        # Documentação do projeto
-```
+│   └── script.js        # Lógica de filtros, busca e interações
+├── php/                 # Arquivos de backend (processamento de formulário)
+├── index.html           # Arquivo HTML principal
+└── README.md            # Documentação do projeto
 
 ## 🗺️ 7. Processo do Projeto
 
@@ -85,8 +82,8 @@ rota-verde/
 | :--- | :---: | :--- |
 | **1. Pesquisa com a Comunidade** | ✅ Concluído | Aplicação de formulário no bairro Laranjal para mapear o conhecimento sobre reciclagem e a aceitação da ferramenta digital. |
 | **2. Design e Prototipagem** | ✅ Concluído | Criação da identidade visual no Figma, definindo paleta de cores, tipografia e layout focado em acessibilidade. |
-| **3. Desenvolvimento Frontend** | 🚧 Em andamento | Estruturação das páginas com HTML semântico, estilização responsiva em CSS e implementação das interações via JavaScript. |
-| **4. Desenvolvimento Backend** | ⏳ A fazer | Criação da lógica em PHP para processar os formulários de contato e cadastro de novos coletores. |
+| **3. Desenvolvimento Frontend** | ✅ Concluído | Estruturação das páginas com HTML semântico, estilização responsiva em CSS e implementação das interações via JavaScript. |
+| **4. Desenvolvimento Backend** | ✅ Concluído | Criação da lógica em PHP para processar os formulários de contato e cadastro de novos coletores. |
 | **5. Testes de Usabilidade** | ⏳ A fazer | Validação da plataforma com usuários reais para garantir que a navegação seja simples e cumpra o objetivo de inclusão digital. |
 
 ## 🚀 8. Como Executar Localmente
