@@ -2,8 +2,7 @@
 
 **Conectando moradores a coletores de recicláveis e promovendo a educação ambiental para um futuro mais sustentável.**
 
-[**Acessar o site (em breve)**](#) · [**Instagram do Projeto**](https://www.instagram.com/proj.rotaverde)
-
+🌱 [**Acessar o site**](https://projeto-rota-verde.github.io/rota-verde/) · 💚[**Instagram do Projeto**](https://www.instagram.com/proj.rotaverde)
 ---
 
 **📌 Sumário**
