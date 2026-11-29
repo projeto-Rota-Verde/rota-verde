@@ -193,23 +193,29 @@
       <!-- Resultado: começa escondido; o script.js mostra e preenche os dados e o mapa -->
       <div class="mapa-container">
         <!-- Os textos abaixo são preenchidos pelo script.js -->
-        <div class="info-ponto">
+               <div class="info-ponto">
           <div class="card-info">
-            <h4>Responsável pela coleta</h4>
-
-            <p>
-              <strong id="nome-coletor">Nenhum selecionado</strong><br />
+            <div class="card-info-header">
+              <!-- Usando a sua imagem de pessoas -->
+              <img src="assets/imagens/icons/icone-pessoa.svg" alt="Ícone de pessoas" class="card-icone-img" />
+              <h4>Responsável pela coleta</h4>
+            </div>
+            <div class="card-info-body">
+              <strong id="nome-coletor">Nenhum selecionado</strong>
               <span id="tipo-coletor">Use os filtros acima</span>
-            </p>
+            </div>
           </div>
 
           <div class="card-info">
-            <h4>Contato</h4>
-
-            <p>
-              <strong id="telefone-coletor">--</strong><br />
-              *Dado conferido pela equipe
-            </p>
+            <div class="card-info-header">
+              <!-- Usando a sua imagem (troque para o nome do arquivo exato do seu telefone, se precisar) -->
+              <img src="assets/imagens/icons/icone-telefone.svg" alt="Ícone de telefone" class="card-icone-img" />
+              <h4>Contato</h4>
+            </div>
+            <div class="card-info-body">
+              <strong id="telefone-coletor">--</strong>
+              <span class="nota">*Dado conferido pela equipe</span>
+            </div>
           </div>
         </div>
 
