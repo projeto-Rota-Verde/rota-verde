@@ -268,11 +268,13 @@ section[id] {
 /* ----- Celular (até 768px) ----- */
 
 @media (max-width: 768px) {
+
   /* Cabeçalho: logo à esquerda, botão "Menu" à direita, menu embaixo */
   .header {
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0 8px; /* sem espaço entre linhas quando o menu está fechado */
+    gap: 0 8px;
+    /* sem espaço entre linhas quando o menu está fechado */
     min-height: 58px;
     padding: 8px 6%;
   }
@@ -417,23 +419,24 @@ section[id] {
   }
 
   .hero-content {
-    width: 100%;
-    max-width: 100%;
-  }
+  width: 100%;
+  max-width: 100%;
+  transform: translateY(-20px);
+}
 
   .hero h1 {
-    max-width: 13ch;
-    font-size: clamp(2rem, 7vw, 3.25rem);
-    line-height: 1.08;
-    margin-bottom: 18px;
-  }
+  max-width: 13ch;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
 
-  .hero p {
-    max-width: 34ch;
-    font-size: clamp(1rem, 3.8vw, 1.2rem);
-    line-height: 1.45;
-    margin-bottom: 26px;
-  }
+ .hero p {
+  max-width: 34ch;
+  font-size: clamp(1rem, 3.8vw, 1.2rem);
+  line-height: 1.45;
+  margin-bottom: 95px;
+}
 }
 
 /* ----- Tela pequena (até 380px) ----- */
@@ -878,25 +881,58 @@ section[id] {
 
 .card-info {
   background-color: var(--texto-claro);
-  border: 1px solid var(--verde-claro);
-  border-radius: 15px;
-  padding: 20px;
+  border: 2px solid var(--verde-claro);
+  border-radius: 20px;
+  padding: 24px;
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: 16px;
+}
+
+.card-info-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-icone-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
 
 .card-info h4 {
-  font-size: 0.9rem;
-  color: var(--texto-cinza);
+  font-size: 1rem;
+  color: #333;
   font-weight: 400;
-  margin-bottom: 5px;
+  margin: 0;
 }
 
-.card-info p {
-  font-size: 1rem;
-  color: var(--texto-escuro);
+.card-info-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-info-body strong {
+  font-size: 1.8rem;
+  overflow-wrap: anywhere;
+  color: #1a1a1a;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.card-info-body span {
+  font-size: 1.1rem;
+  color: var(--texto-cinza);
+}
+
+.card-info-body .nota {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 6px;
 }
 
 .mapa {
@@ -975,20 +1011,41 @@ section[id] {
 
   .info-ponto {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 10px;
   }
 
   .card-info {
-    padding: 12px;
-    border-radius: 13px;
+    padding: 16px;
+    border-radius: 16px;
+    gap: 10px;
   }
 
-  .card-info h4,
-  .card-info p {
-    font-size: 0.72rem;
-    line-height: 1.4;
+  .card-info-header {
+    gap: 8px;
+  }
+
+  .card-icone-img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .card-info h4 {
+    font-size: 0.75rem;
+  }
+
+  .card-info-body strong {
+    font-size: 1.2rem;
     overflow-wrap: anywhere;
+  }
+
+  .card-info-body span {
+    font-size: 0.8rem;
+  }
+
+  .card-info-body .nota {
+    font-size: 0.65rem;
+    margin-top: 2px;
   }
 
   .mapa {
@@ -1013,7 +1070,8 @@ section[id] {
   display: block;
   padding: 60px 5%;
   background-color: var(--texto-claro);
-  overflow-x: clip; /* impede a etiqueta da equipe de alargar a página */
+  overflow-x: clip;
+  /* impede a etiqueta da equipe de alargar a página */
 }
 
 /* ----- Botão que abre e fecha (+ vira ×; classe "aberto" vem do script.js) ----- */
@@ -1514,7 +1572,7 @@ section[id] {
   gap: 24px;
 }
 
-.linha-campos > * {
+.linha-campos>* {
   min-width: 0;
 }
 
@@ -1522,7 +1580,7 @@ section[id] {
   margin-bottom: 20px;
 }
 
-.input-group > label {
+.input-group>label {
   display: block;
   margin-bottom: 10px;
   font-size: 1.5rem;
@@ -1586,7 +1644,7 @@ section[id] {
   transition: 0.3s;
 }
 
-.radios input[type="radio"]:checked + label {
+.radios input[type="radio"]:checked+label {
   background-color: #1e4f32;
   color: #fff;
   font-weight: 600;
@@ -1629,6 +1687,7 @@ section[id] {
 /* ----- Celular (até 768px) ----- */
 
 @media (max-width: 768px) {
+
   /* Informações em cima, formulário embaixo */
   .contato {
     flex-direction: column;
@@ -1714,7 +1773,7 @@ section[id] {
     margin-bottom: 13px;
   }
 
-  .input-group > label {
+  .input-group>label {
     margin-bottom: 6px;
     font-size: 0.82rem;
   }
@@ -2066,7 +2125,7 @@ section[id] {
 .btn-primario:focus-visible,
 .btn-contato:focus-visible,
 .btn-ajuda:focus-visible,
-.radios input[type="radio"]:focus-visible + label {
+.radios input[type="radio"]:focus-visible+label {
   outline: 3px solid var(--verde-principal);
   outline-offset: 3px;
 }
@@ -2082,6 +2141,7 @@ section[id] {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -2093,6 +2153,7 @@ section[id] {
     opacity: 1;
     transform: translateY(0);
   }
+
   to {
     opacity: 0;
     transform: translateY(30px);
@@ -2113,6 +2174,7 @@ section[id] {
 /* ----- Quem prefere menos movimento: animações quase instantâneas ----- */
 
 @media (prefers-reduced-motion: reduce) {
+
   .mapa-container.animar-entrada,
   .mapa-container.animar-saida {
     animation-duration: 0.01s;
