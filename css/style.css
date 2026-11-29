@@ -124,8 +124,10 @@ button {
 
   .btn-primario {
     max-width: 100%;
-    padding: 12px 17px;
-    font-size: 0.92rem;
+    padding: 14px 25px;
+    /* botão mais "gordinho", igual ao Figma */
+    font-size: 1rem;
+    /* texto do botão em 16px */
   }
 }
 
@@ -275,8 +277,10 @@ section[id] {
     justify-content: space-between;
     gap: 0 8px;
     /* sem espaço entre linhas quando o menu está fechado */
-    min-height: 58px;
-    padding: 8px 6%;
+    min-height: 63px;
+    /* altura do cabeçalho igual à do Figma */
+    padding: 10px 5%;
+    /* 10px em cima/embaixo e 5% nas laterais */
   }
 
   section[id] {
@@ -284,16 +288,23 @@ section[id] {
   }
 
   .header .logo {
-    gap: 7px;
+    gap: 6px;
+    /* espaço entre o ícone e o texto "rota verde" */
     margin-right: auto;
   }
 
   .header .logo img {
-    width: 38px;
+    width: auto;
+    /* largura segue a proporção da imagem */
+    height: 43px;
+    /* altura fixa do ícone */
   }
 
   .logo-texto {
-    font-size: 1rem;
+    font-size: 1.07rem;
+    /* texto do logo um pouco maior */
+    line-height: 1.1;
+    /* "rota" e "verde" menos colados */
   }
 
   .btn-contato {
@@ -305,26 +316,52 @@ section[id] {
   }
 
   .btn-menu-mobile {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 36px;
-    padding: 7px 15px;
-    border: 1px solid #e3eadf;
-    border-radius: 999px;
-    background-color: var(--off-white);
-    color: var(--verde-escuro);
-    font-family: var(--fonte-principal);
-    font-size: 13px;
-    font-weight: 600;
+    display: block;
+    /* o botão vira um bloco simples (antes era inline-flex) */
+    width: 36px;
+    /* largura da área que dá pra clicar */
+    height: 36px;
+    /* altura da área que dá pra clicar */
+    margin-right: -2px;
+    /* empurra o botão 2px pra direita, pra alinhar com o Figma */
+    padding: 0;
+    /* sem espaço interno, porque o ícone é desenhado no fundo */
+    border: 0;
+    /* tira a borda da pílula antiga */
+    background-color: transparent;
+    /* fundo transparente, só as barras vão aparecer */
+    background-image:
+      /* desenha 3 barras, uma para cada linha abaixo */
+      linear-gradient(#0b1a10, #0b1a10),
+      /* barra de cima */
+      linear-gradient(#0b1a10, #0b1a10),
+      /* barra do meio */
+      linear-gradient(#0b1a10, #0b1a10);
+    /* barra de baixo */
+    background-size: 24px 3px;
+    /* cada barra tem 24px de largura e 3px de altura */
+    background-position: center 8px, center 16px, center 24px;
+    /* centralizadas, a 8px, 16px e 24px do topo */
+    background-repeat: no-repeat;
+    /* não repete as barras */
+    font-size: 0;
+    /* esconde o texto "Menu" (o leitor de tela continua lendo) */
+    color: transparent;
+    /* garante que o texto fique invisível */
     cursor: pointer;
+    /* mãozinha ao passar o mouse */
   }
 
   /* Menu com animação: desce e sobe suavemente (classe "menu-aberto" vem do script.js) */
   .header .navbar {
-    order: 3;
-    width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     margin: 0;
+    padding: 0 5%;
+    background-color: var(--texto-claro);
+    box-shadow: 0 10px 14px rgba(0, 0, 0, 0.08);
     overflow: visible;
     display: grid;
     grid-template-rows: 0fr;
@@ -413,30 +450,30 @@ section[id] {
 
 @media (max-width: 768px) {
   .hero {
-    min-height: min(70vh, 620px);
-    padding: clamp(56px, 12vw, 88px) 6%;
+    align-items: flex-start;
+    min-height: 520px;
+    padding: clamp(56px, 16.7vw, 90px) 5% 60px;
     background-position: center;
   }
 
   .hero-content {
-  width: 100%;
-  max-width: 100%;
-  transform: translateY(-20px);
-}
+    width: 100%;
+    max-width: 100%;
+  }
 
   .hero h1 {
-  max-width: 13ch;
-  font-size: clamp(2rem, 7vw, 3.25rem);
-  line-height: 1.4;
-  margin-bottom: 20px;
-}
+    max-width: 100%;
+    font-size: clamp(2rem, 7vw, 3.25rem);
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
 
- .hero p {
-  max-width: 34ch;
-  font-size: clamp(1rem, 3.8vw, 1.2rem);
-  line-height: 1.45;
-  margin-bottom: 95px;
-}
+  .hero p {
+    max-width: 16rem;
+    font-size: clamp(1rem, 3.8vw, 1.2rem);
+    line-height: 1.5;
+    margin-bottom: 61px;
+  }
 }
 
 /* ----- Tela pequena (até 380px) ----- */
@@ -2090,16 +2127,21 @@ section[id] {
 
 @media (max-width: 768px) {
   .btn-ajuda {
-    right: 14px;
+    right: 16px;
+    /* distância da borda direita */
     bottom: 14px;
-    width: 40px;
-    height: 40px;
+    /* distância da borda de baixo */
+    width: 50px;
+    /* largura do círculo (igual ao Figma) */
+    height: 50px;
+    /* altura do círculo (igual ao Figma) */
   }
 
   /* Mesmo tamanho do .btn-primario no celular */
   .modal-ajuda-ok {
-    padding: 12px 17px;
-    font-size: 0.92rem;
+    padding: 14px 25px;
+    /* mesmo tamanho do .btn-primario */
+    font-size: 1rem;
   }
 }
 
