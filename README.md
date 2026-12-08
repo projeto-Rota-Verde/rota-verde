@@ -2,8 +2,13 @@
 
 **Conectando moradores a coletores de recicláveis e promovendo a educação ambiental para um futuro mais sustentável.**
 
-🌱 [**Acessar o site**](https://projeto-rota-verde.github.io/rota-verde/) · ♻️[**Instagram do Projeto**](https://www.instagram.com/proj.rotaverde)
+[**Acessar o site**](https://projeto-rota-verde.github.io/rota-verde/) · [**Instagram do Projeto**](https://www.instagram.com/proj.rotaverde)
+
+> [!WARNING]
+> Os dados de pontos de coleta, nomes e telefones exibidos no site são **apenas exemplos**. Os dados reais dos coletores ainda não foram inseridos e serão cadastrados nas próximas etapas.
+
 ---
+
 
 **📌 Sumário**
 * [📌 1. O Projeto](#-1-o-projeto)
